@@ -221,3 +221,14 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Project data 
+Scraper_Data/*.csv
+Clean_Data/*.csv
+Processed_Data/*.csv
+Processed_Data/*.npy
+Cluster_Data/*.csv
+Train-Test_Data/*.csv
+
+# Model files
+*.pt
