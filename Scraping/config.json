@@ -2,17 +2,23 @@
   "project": "News-Classification - Step 1: Data Scraping",
   "target_articles": 60000,
   "settings": {
-    "timeout_seconds": 15,
-    "max_retries": 3,
+    "timeout_seconds": 10,
+    "max_retries": 2,
     "delay_per_site_seconds": 1.5,
-    "parallel_workers": 20,
+    "parallel_workers": 40,
+    "browsers": 3,
+    "browser_timeout_seconds": 20,
+    "give_up_after_failures": 25,
     "respect_robots_txt": true,
     "min_content_length": 300,
-    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36"
+    "user_agents": [
+      "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+      "Mozilla/5.0"
+    ]
   },
   "crawler": {
-    "max_depth": 3,
-    "default_max_articles_per_site": 3000,
+    "max_depth": 4,
+    "default_max_articles_per_site": 3500,
     "skip_url_words": [
       "/tag/",
       "/tags/",
@@ -206,13 +212,6 @@
       }
     },
     {
-      "name": "TimesOfIndia",
-      "method": "auto",
-      "feeds": {
-        "top": "https://timesofindia.indiatimes.com/rssfeedstopstories.cms"
-      }
-    },
-    {
       "name": "ABC-Australia",
       "method": "auto",
       "feeds": {
@@ -247,7 +246,8 @@
         "https://news.sky.com/business",
         "https://news.sky.com/technology",
         "https://news.sky.com/entertainment"
-      ]
+      ],
+      "max_articles": 2000
     },
     {
       "name": "CBSNews-Web",
@@ -276,19 +276,6 @@
       ]
     },
     {
-      "name": "ABCNews-US",
-      "domain": "abcnews.go.com",
-      "method": "auto",
-      "start_urls": [
-        "https://abcnews.go.com/International",
-        "https://abcnews.go.com/Politics",
-        "https://abcnews.go.com/Business",
-        "https://abcnews.go.com/Technology",
-        "https://abcnews.go.com/Health",
-        "https://abcnews.go.com/Sports"
-      ]
-    },
-    {
       "name": "Euronews",
       "domain": "euronews.com",
       "method": "auto",
@@ -311,7 +298,8 @@
         "https://www.arabnews.com/economy",
         "https://www.arabnews.com/sport",
         "https://www.arabnews.com/saudiarabia"
-      ]
+      ],
+      "max_articles": 1500
     },
     {
       "name": "GulfNews",
@@ -338,18 +326,6 @@
       ]
     },
     {
-      "name": "HindustanTimes",
-      "domain": "hindustantimes.com",
-      "method": "auto",
-      "start_urls": [
-        "https://www.hindustantimes.com/world-news",
-        "https://www.hindustantimes.com/india-news",
-        "https://www.hindustantimes.com/business",
-        "https://www.hindustantimes.com/sports",
-        "https://www.hindustantimes.com/entertainment"
-      ]
-    },
-    {
       "name": "ExpressTribune",
       "domain": "tribune.com.pk",
       "method": "auto",
@@ -360,19 +336,6 @@
         "https://tribune.com.pk/sports",
         "https://tribune.com.pk/technology",
         "https://tribune.com.pk/life-style"
-      ]
-    },
-    {
-      "name": "StraitsTimes",
-      "domain": "straitstimes.com",
-      "method": "dynamic",
-      "max_articles": 1500,
-      "start_urls": [
-        "https://www.straitstimes.com/world",
-        "https://www.straitstimes.com/asia",
-        "https://www.straitstimes.com/business",
-        "https://www.straitstimes.com/sport",
-        "https://www.straitstimes.com/tech"
       ]
     },
     {
@@ -387,49 +350,6 @@
         "https://theconversation.com/uk/education",
         "https://theconversation.com/uk/technology",
         "https://theconversation.com/uk/arts"
-      ]
-    },
-    {
-      "name": "PhysOrg",
-      "domain": "phys.org",
-      "method": "auto",
-      "start_urls": [
-        "https://phys.org/physics-news/",
-        "https://phys.org/earth-news/",
-        "https://phys.org/space-news/",
-        "https://phys.org/biology-news/",
-        "https://phys.org/chemistry-news/"
-      ]
-    },
-    {
-      "name": "MedicalXpress",
-      "domain": "medicalxpress.com",
-      "method": "auto",
-      "start_urls": [
-        "https://medicalxpress.com/",
-        "https://medicalxpress.com/latest-news/"
-      ]
-    },
-    {
-      "name": "TechXplore",
-      "domain": "techxplore.com",
-      "method": "auto",
-      "start_urls": [
-        "https://techxplore.com/",
-        "https://techxplore.com/latest-news/"
-      ]
-    },
-    {
-      "name": "ArsTechnica",
-      "domain": "arstechnica.com",
-      "method": "auto",
-      "start_urls": [
-        "https://arstechnica.com/gadgets/",
-        "https://arstechnica.com/science/",
-        "https://arstechnica.com/tech-policy/",
-        "https://arstechnica.com/gaming/",
-        "https://arstechnica.com/ai/",
-        "https://arstechnica.com/cars/"
       ]
     },
     {
@@ -466,6 +386,165 @@
         "https://www.dawn.com/business",
         "https://www.dawn.com/sport",
         "https://www.dawn.com/tech"
+      ]
+    },
+    {
+      "name": "BBC-Web",
+      "domain": "bbc.co.uk",
+      "method": "auto",
+      "start_urls": [
+        "https://www.bbc.co.uk/news/world",
+        "https://www.bbc.co.uk/news/uk",
+        "https://www.bbc.co.uk/news/business",
+        "https://www.bbc.co.uk/news/technology",
+        "https://www.bbc.co.uk/news/science_and_environment",
+        "https://www.bbc.co.uk/news/health",
+        "https://www.bbc.co.uk/news/entertainment_and_arts",
+        "https://www.bbc.co.uk/news/politics",
+        "https://www.bbc.co.uk/sport"
+      ]
+    },
+    {
+      "name": "Guardian-Web",
+      "domain": "theguardian.com",
+      "method": "auto",
+      "start_urls": [
+        "https://www.theguardian.com/world",
+        "https://www.theguardian.com/uk-news",
+        "https://www.theguardian.com/us-news",
+        "https://www.theguardian.com/business",
+        "https://www.theguardian.com/technology",
+        "https://www.theguardian.com/science",
+        "https://www.theguardian.com/environment",
+        "https://www.theguardian.com/politics",
+        "https://www.theguardian.com/sport",
+        "https://www.theguardian.com/football",
+        "https://www.theguardian.com/culture",
+        "https://www.theguardian.com/society",
+        "https://www.theguardian.com/money",
+        "https://www.theguardian.com/global-development",
+        "https://www.theguardian.com/education"
+      ]
+    },
+    {
+      "name": "NPR-Web",
+      "domain": "npr.org",
+      "method": "auto",
+      "start_urls": [
+        "https://www.npr.org/sections/news/",
+        "https://www.npr.org/sections/world/",
+        "https://www.npr.org/sections/business/",
+        "https://www.npr.org/sections/science/",
+        "https://www.npr.org/sections/health/",
+        "https://www.npr.org/sections/technology/",
+        "https://www.npr.org/sections/politics/"
+      ]
+    },
+    {
+      "name": "CNBC-Web",
+      "domain": "cnbc.com",
+      "method": "auto",
+      "start_urls": [
+        "https://www.cnbc.com/world/",
+        "https://www.cnbc.com/business/",
+        "https://www.cnbc.com/technology/",
+        "https://www.cnbc.com/finance/",
+        "https://www.cnbc.com/politics/",
+        "https://www.cnbc.com/health-and-science/"
+      ]
+    },
+    {
+      "name": "ScienceDaily-Web",
+      "domain": "sciencedaily.com",
+      "method": "auto",
+      "start_urls": [
+        "https://www.sciencedaily.com/news/top/science/",
+        "https://www.sciencedaily.com/news/health_medicine/",
+        "https://www.sciencedaily.com/news/computers_math/",
+        "https://www.sciencedaily.com/news/earth_climate/",
+        "https://www.sciencedaily.com/news/space_time/",
+        "https://www.sciencedaily.com/news/plants_animals/"
+      ]
+    },
+    {
+      "name": "Wired-Web",
+      "domain": "wired.com",
+      "method": "auto",
+      "start_urls": [
+        "https://www.wired.com/category/science/",
+        "https://www.wired.com/category/business/",
+        "https://www.wired.com/category/security/",
+        "https://www.wired.com/category/culture/",
+        "https://www.wired.com/category/gear/",
+        "https://www.wired.com/category/politics/"
+      ]
+    },
+    {
+      "name": "TheVerge-Web",
+      "domain": "theverge.com",
+      "method": "auto",
+      "start_urls": [
+        "https://www.theverge.com/tech",
+        "https://www.theverge.com/science",
+        "https://www.theverge.com/entertainment",
+        "https://www.theverge.com/policy",
+        "https://www.theverge.com/ai-artificial-intelligence",
+        "https://www.theverge.com/games"
+      ]
+    },
+    {
+      "name": "ABC-Australia-Web",
+      "domain": "abc.net.au",
+      "method": "auto",
+      "start_urls": [
+        "https://www.abc.net.au/news/world",
+        "https://www.abc.net.au/news/business",
+        "https://www.abc.net.au/news/science",
+        "https://www.abc.net.au/news/health",
+        "https://www.abc.net.au/news/sport",
+        "https://www.abc.net.au/news/politics"
+      ]
+    },
+    {
+      "name": "APNews",
+      "domain": "apnews.com",
+      "method": "auto",
+      "start_urls": [
+        "https://apnews.com/world-news",
+        "https://apnews.com/us-news",
+        "https://apnews.com/politics",
+        "https://apnews.com/business",
+        "https://apnews.com/technology",
+        "https://apnews.com/science",
+        "https://apnews.com/health",
+        "https://apnews.com/sports",
+        "https://apnews.com/entertainment"
+      ]
+    },
+    {
+      "name": "TheHill",
+      "domain": "thehill.com",
+      "method": "auto",
+      "start_urls": [
+        "https://thehill.com/policy/",
+        "https://thehill.com/business/",
+        "https://thehill.com/homenews/",
+        "https://thehill.com/policy/technology/",
+        "https://thehill.com/policy/healthcare/",
+        "https://thehill.com/policy/energy-environment/"
+      ]
+    },
+    {
+      "name": "TheNews-PK",
+      "domain": "thenews.com.pk",
+      "method": "auto",
+      "start_urls": [
+        "https://www.thenews.com.pk/latest-stories",
+        "https://www.thenews.com.pk/latest/category/national",
+        "https://www.thenews.com.pk/latest/category/world",
+        "https://www.thenews.com.pk/latest/category/business",
+        "https://www.thenews.com.pk/latest/category/sports",
+        "https://www.thenews.com.pk/latest/category/sci-tech"
       ]
     }
   ]
