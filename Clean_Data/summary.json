@@ -1,0 +1,257 @@
+{
+  "run": {
+    "started_at": "2026-11-29T14:05:49+00:00",
+    "finished_at": "2026-11-29T14:08:09+00:00",
+    "seconds": 140.5,
+    "input": "Scraper_Data/scrapped_data.csv",
+    "output": "Clean_Data/clean_data.csv"
+  },
+  "records_received": 65006,
+  "records_removed": 6927,
+  "valid_records_remaining": 58079,
+  "removed_by_reason": {
+    "missing_required_field": 0,
+    "invalid_url": 0,
+    "duplicate_url": 0,
+    "junk_url": 3438,
+    "junk_title": 58,
+    "not_english": 33,
+    "too_short": 702,
+    "too_long": 69,
+    "short_title": 646,
+    "duplicate_title": 1947,
+    "duplicate_content": 34
+  },
+  "duplicates_identified": {
+    "duplicate_url": 0,
+    "duplicate_title": 1947,
+    "duplicate_content": 34
+  },
+  "missing_fields_before_cleaning": {
+    "title": 0,
+    "source": 0,
+    "origin": 0,
+    "content": 0,
+    "time": 2,
+    "author": 9630,
+    "description": 1080
+  },
+  "missing_fields_after_cleaning": {
+    "title": 0,
+    "source": 0,
+    "origin": 0,
+    "content": 0,
+    "time": 0,
+    "author": 0,
+    "description": 0
+  },
+  "cleaning_operations": [
+    "Empty title/content/origin: removed 0",
+    "Invalid URL: removed 0",
+    "Same URL twice: removed 0",
+    "Not an article (profile/topic/live/video page): removed 3438",
+    "Junk title (404, sign-in, site name, spam): removed 58",
+    "Text normalized: broken characters fixed in 3070 fields, HTML tags removed from 105 articles, spaces/newlines normalized",
+    "Boilerplate: 764 repeated lines removed (5,414,145 characters of website junk)",
+    "Not English: removed 33",
+    "Content shorter than 300 chars / 60 words: removed 702",
+    "Content longer than 60000 chars (live blogs): removed 69",
+    "Title shorter than 3 words: removed 646",
+    "Duplicate title (same news, different URL): removed 1947",
+    "Duplicate content (same first 500 characters): removed 34",
+    "Dates standardized to YYYY-MM-DD (5 invalid dates cleared); 6 missing dates filled with the scraping date",
+    "Missing values: author -> 'Unknown' for 6746 articles; description made from first 2 sentences for 535 articles"
+  ],
+  "top_boilerplate_lines_removed": [
+    {
+      "line": "- Summary:",
+      "articles": 4597
+    },
+    {
+      "line": "- Date:",
+      "articles": 4597
+    },
+    {
+      "line": "- Source:",
+      "articles": 4597
+    },
+    {
+      "line": "- Share:",
+      "articles": 4596
+    },
+    {
+      "line": "Cite This Page:",
+      "articles": 4596
+    },
+    {
+      "line": "Story Source:",
+      "articles": 4398
+    },
+    {
+      "line": "Journal Reference:",
+      "articles": 3969
+    },
+    {
+      "line": "- Bookmark",
+      "articles": 3952
+    },
+    {
+      "line": "Already a member? Log in",
+      "articles": 3873
+    },
+    {
+      "line": "Become an Independent member to bookmark this article",
+      "articles": 3872
+    },
+    {
+      "line": "Want to bookmark your favourite articles and stories to read or reference later? Start your Independent Membership today",
+      "articles": 3872
+    },
+    {
+      "line": "Join today",
+      "articles": 3872
+    },
+    {
+      "line": "- Published",
+      "articles": 3216
+    },
+    {
+      "line": "Join our commenting forum",
+      "articles": 2836
+    },
+    {
+      "line": "Join thought-provoking conversations, follow other Independent readers and see their replies",
+      "articles": 2836
+    },
+    {
+      "line": "Comments",
+      "articles": 2836
+    },
+    {
+      "line": "- CommentsGo to comments",
+      "articles": 2821
+    },
+    {
+      "line": "In short:",
+      "articles": 1471
+    },
+    {
+      "line": "We may receive a commission on purchases made from links.",
+      "articles": 1420
+    },
+    {
+      "line": "Get updated faster and for FREE: Download the Gulf News app now - simply click here.",
+      "articles": 1395
+    }
+  ],
+  "articles_per_source": {
+    "ScienceDaily": 4593,
+    "Engadget": 4484,
+    "BBC": 4199,
+    "Independent": 4114,
+    "CNBC": 4108,
+    "Wired": 4076,
+    "TheVerge": 4062,
+    "GulfNews": 4032,
+    "Guardian": 3908,
+    "CBSNews": 3889,
+    "Dawn": 3757,
+    "ABC-Australia": 3753,
+    "NBCNews": 2745,
+    "TheConversation": 1679,
+    "ExpressTribune": 1305,
+    "KhaleejTimes": 977,
+    "NPR": 672,
+    "ArabNews": 471,
+    "Euronews": 385,
+    "TheNews-PK": 325,
+    "DW": 250,
+    "France24": 242,
+    "ESPN": 36,
+    "APNews": 17
+  },
+  "articles_per_year": {
+    "2000": 6,
+    "2001": 7,
+    "2002": 24,
+    "2003": 3,
+    "2004": 6,
+    "2005": 12,
+    "2006": 11,
+    "2007": 13,
+    "2008": 17,
+    "2009": 45,
+    "2010": 66,
+    "2011": 76,
+    "2012": 149,
+    "2013": 149,
+    "2014": 250,
+    "2015": 371,
+    "2016": 466,
+    "2017": 529,
+    "2018": 777,
+    "2019": 966,
+    "2020": 1062,
+    "2021": 1242,
+    "2022": 1644,
+    "2023": 2468,
+    "2024": 3832,
+    "2025": 7424,
+    "2026": 36464
+  },
+  "content_length": {
+    "min": 307,
+    "median": 4427,
+    "mean": 5489,
+    "max": 59919
+  },
+  "word_count": {
+    "min": 60,
+    "median": 717,
+    "max": 11184
+  },
+  "config_used": {
+    "input_csv": "Scraper_Data/scrapped_data.csv",
+    "output_csv": "Clean_Data/clean_data.csv",
+    "summary_path": "Clean_Data/summary.json",
+    "log_path": "Clean_Data/cleaning.log",
+    "required_fields": [
+      "title",
+      "content",
+      "origin"
+    ],
+    "length": {
+      "min_content_chars": 300,
+      "min_content_words": 60,
+      "max_content_chars": 60000,
+      "min_title_words": 3
+    },
+    "max_non_english_ratio": 0.2,
+    "boilerplate": {
+      "min_repeats": 20,
+      "max_line_chars": 300
+    },
+    "junk_url_pattern": "/(?:profiles|people|topics|liveblog|live(?:-updates|-blog|-\\d+)?|video|videos|gallery|galleries|podcast|tag|author|send|iplayer|service)(?:/|$)|/phones/product/",
+    "junk_title_patterns": [
+      "page not found",
+      "^404",
+      "sign in to",
+      "^bbc$",
+      "^the verge$",
+      "expert reviews$",
+      "betting sites",
+      "bookmakers",
+      "price in pakistan"
+    ],
+    "duplicates": {
+      "content_prefix_chars": 500
+    },
+    "missing_values": {
+      "author": "Unknown",
+      "description_sentences": 2
+    },
+    "date": {
+      "min_year": 2000
+    }
+  }
+}

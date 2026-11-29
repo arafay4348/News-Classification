@@ -1,6 +1,6 @@
 {
   "project": "News-Classification - Step 1: Data Scraping",
-  "target_articles": 60000,
+  "target_articles": 65000,
   "settings": {
     "timeout_seconds": 10,
     "max_retries": 2,

@@ -1,1 +1,44 @@
-{}
+{
+  "input_csv": "Scraper_Data/scrapped_data.csv",
+  "output_csv": "Clean_Data/clean_data.csv",
+  "summary_path": "Clean_Data/summary.json",
+  "log_path": "Clean_Data/cleaning.log",
+  "required_fields": [
+    "title",
+    "content",
+    "origin"
+  ],
+  "length": {
+    "min_content_chars": 300,
+    "min_content_words": 60,
+    "max_content_chars": 60000,
+    "min_title_words": 3
+  },
+  "max_non_english_ratio": 0.2,
+  "boilerplate": {
+    "min_repeats": 20,
+    "max_line_chars": 300
+  },
+  "junk_url_pattern": "/(?:profiles|people|topics|liveblog|live(?:-updates|-blog|-\\d+)?|video|videos|gallery|galleries|podcast|tag|author|send|iplayer|service)(?:/|$)|/phones/product/",
+  "junk_title_patterns": [
+    "page not found",
+    "^404",
+    "sign in to",
+    "^bbc$",
+    "^the verge$",
+    "expert reviews$",
+    "betting sites",
+    "bookmakers",
+    "price in pakistan"
+  ],
+  "duplicates": {
+    "content_prefix_chars": 500
+  },
+  "missing_values": {
+    "author": "Unknown",
+    "description_sentences": 2
+  },
+  "date": {
+    "min_year": 2000
+  }
+}

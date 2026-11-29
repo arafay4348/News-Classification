@@ -1,16 +1,14 @@
 {
   "run": {
-    "started_at": "2026-11-26T17:15:30+00:00",
-    "finished_at": "2026-11-26T22:43:17+00:00",
+    "started_at": "2026-11-29T12:40:29+00:00",
+    "finished_at": "2026-11-29T13:47:05+00:00",
     "mode": "full",
-    "target_articles": 60000
+    "target_articles": 65000
   },
   "rss_feeds": {
     "total": 81,
-    "working": 49,
+    "working": 53,
     "failed": [
-      "BBC/africa (ConnectionError)",
-      "BBC/tennis (ReadTimeout)",
       "Guardian/world (403)",
       "Guardian/technology (403)",
       "Guardian/sport (403)",
@@ -38,60 +36,22 @@
       "Guardian/economics (403)",
       "Guardian/climate (403)",
       "Guardian/space (403)",
-      "DW/all (ConnectionError)",
-      "CBSNews/main (ConnectTimeout)",
-      "CBSNews/politics (ConnectTimeout)"
+      "DW/all (ConnectTimeout)"
     ]
   },
   "this_run": {
-    "method_static": 45344,
-    "saved_this_run": 48853,
-    "fetch_failed": 501,
-    "method_dynamic": 3509,
-    "not_article_or_too_short": 191,
-    "network_errors": 201,
-    "websites_given_up": 4,
-    "robots_blocked": 9
+    "method_static": 9010,
+    "saved_this_run": 9982,
+    "fetch_failed": 51,
+    "not_article_or_too_short": 411,
+    "method_dynamic": 972,
+    "network_errors": 20,
+    "websites_given_up": 2
   },
   "sites": [
     {
-      "name": "ArabNews",
-      "saved_this_run": 1,
-      "final_method": "auto"
-    },
-    {
-      "name": "TheNews-PK",
-      "saved_this_run": 1,
-      "final_method": "auto"
-    },
-    {
-      "name": "DW",
-      "saved_this_run": 0,
-      "final_method": "crashed"
-    },
-    {
-      "name": "ESPN",
-      "saved_this_run": 1,
-      "final_method": "auto"
-    },
-    {
-      "name": "NPR",
-      "saved_this_run": 0,
-      "final_method": "crashed"
-    },
-    {
       "name": "TheHill",
       "saved_this_run": 0,
-      "final_method": "auto"
-    },
-    {
-      "name": "Euronews",
-      "saved_this_run": 10,
-      "final_method": "auto"
-    },
-    {
-      "name": "France24",
-      "saved_this_run": 2,
       "final_method": "auto"
     },
     {
@@ -100,139 +60,175 @@
       "final_method": "auto"
     },
     {
-      "name": "APNews",
+      "name": "ESPN",
+      "saved_this_run": 30,
+      "final_method": "dynamic"
+    },
+    {
+      "name": "TheNews-PK",
+      "saved_this_run": 109,
+      "final_method": "auto"
+    },
+    {
+      "name": "DW",
       "saved_this_run": 0,
       "final_method": "auto"
     },
     {
-      "name": "KhaleejTimes",
-      "saved_this_run": 236,
+      "name": "France24",
+      "saved_this_run": 71,
+      "final_method": "dynamic"
+    },
+    {
+      "name": "ArabNews",
+      "saved_this_run": 216,
       "final_method": "auto"
     },
     {
       "name": "ExpressTribune",
-      "saved_this_run": 601,
+      "saved_this_run": 423,
       "final_method": "auto"
+    },
+    {
+      "name": "APNews",
+      "saved_this_run": 18,
+      "final_method": "dynamic"
     },
     {
       "name": "Engadget",
-      "saved_this_run": 3500,
-      "final_method": "auto"
-    },
-    {
-      "name": "TheConversation",
-      "saved_this_run": 3500,
-      "final_method": "auto"
-    },
-    {
-      "name": "Dawn",
-      "saved_this_run": 3500,
-      "final_method": "auto"
-    },
-    {
-      "name": "NBCNews",
-      "saved_this_run": 2498,
-      "final_method": "auto"
-    },
-    {
-      "name": "BBC",
-      "saved_this_run": 3500,
+      "saved_this_run": 600,
       "final_method": "auto"
     },
     {
       "name": "ScienceDaily",
-      "saved_this_run": 3500,
+      "saved_this_run": 600,
+      "final_method": "auto"
+    },
+    {
+      "name": "Dawn",
+      "saved_this_run": 600,
+      "final_method": "auto"
+    },
+    {
+      "name": "KhaleejTimes",
+      "saved_this_run": 427,
+      "final_method": "auto"
+    },
+    {
+      "name": "TheConversation",
+      "saved_this_run": 600,
       "final_method": "auto"
     },
     {
       "name": "TheVerge",
-      "saved_this_run": 3500,
+      "saved_this_run": 600,
       "final_method": "auto"
     },
     {
       "name": "Independent",
-      "saved_this_run": 3500,
+      "saved_this_run": 600,
+      "final_method": "auto"
+    },
+    {
+      "name": "BBC",
+      "saved_this_run": 600,
       "final_method": "auto"
     },
     {
       "name": "ABC-Australia",
-      "saved_this_run": 3500,
+      "saved_this_run": 600,
+      "final_method": "auto"
+    },
+    {
+      "name": "NPR",
+      "saved_this_run": 600,
+      "final_method": "auto"
+    },
+    {
+      "name": "NBCNews",
+      "saved_this_run": 518,
+      "final_method": "auto"
+    },
+    {
+      "name": "Euronews",
+      "saved_this_run": 389,
+      "final_method": "dynamic"
+    },
+    {
+      "name": "GulfNews",
+      "saved_this_run": 416,
+      "final_method": "auto"
+    },
+    {
+      "name": "Wired",
+      "saved_this_run": 422,
       "final_method": "auto"
     },
     {
       "name": "CNBC",
-      "saved_this_run": 3500,
+      "saved_this_run": 597,
       "final_method": "auto"
     },
     {
       "name": "CBSNews",
-      "saved_this_run": 3500,
-      "final_method": "auto"
-    },
-    {
-      "name": "GulfNews",
-      "saved_this_run": 3500,
+      "saved_this_run": 483,
       "final_method": "auto"
     },
     {
       "name": "Guardian",
-      "saved_this_run": 3500,
+      "saved_this_run": 463,
       "final_method": "dynamic"
-    },
-    {
-      "name": "Wired",
-      "saved_this_run": 3500,
-      "final_method": "auto"
     }
   ],
   "dataset": {
-    "total_articles": 55024,
-    "unique_urls": 55024,
-    "sources_count": 23,
+    "total_articles": 65006,
+    "unique_urls": 65006,
+    "sources_count": 24,
     "articles_per_source": {
-      "Engadget": 4048,
-      "Dawn": 4022,
-      "ScienceDaily": 3997,
-      "BBC": 3938,
-      "CNBC": 3814,
-      "ABC-Australia": 3797,
-      "TheConversation": 3744,
-      "TheVerge": 3721,
-      "Wired": 3705,
-      "Independent": 3696,
-      "GulfNews": 3685,
-      "CBSNews": 3582,
-      "Guardian": 3507,
-      "NBCNews": 2742,
-      "ExpressTribune": 996,
-      "KhaleejTimes": 553,
-      "NPR": 419,
+      "Engadget": 4648,
+      "Dawn": 4622,
+      "ScienceDaily": 4597,
+      "BBC": 4538,
+      "CNBC": 4411,
+      "ABC-Australia": 4397,
+      "TheConversation": 4344,
+      "TheVerge": 4321,
+      "Independent": 4296,
+      "Wired": 4127,
+      "GulfNews": 4101,
+      "CBSNews": 4065,
+      "Guardian": 3970,
+      "NBCNews": 3260,
+      "ExpressTribune": 1419,
+      "NPR": 1019,
+      "KhaleejTimes": 980,
+      "ArabNews": 478,
+      "Euronews": 415,
       "DW": 328,
-      "ArabNews": 262,
-      "France24": 220,
-      "TheNews-PK": 216,
-      "Euronews": 26,
-      "ESPN": 6
+      "TheNews-PK": 325,
+      "France24": 291,
+      "ESPN": 36,
+      "APNews": 18
     },
     "discovered_via": {
-      "crawl": 53820,
-      "rss": 1204
+      "crawl": 63670,
+      "rss": 1336
     },
     "fetch_method": {
-      "static": 51268,
-      "dynamic": 3756
+      "static": 60278,
+      "dynamic": 4728
     },
     "missing_fields": {
       "title": 0,
       "content": 0,
       "time": 2,
-      "author": 8223,
-      "description": 684
+      "author": 9630,
+      "description": 1080
     },
     "content_length": {
       "min": 300,
-      "median": 4353,
-      "mean": 5650,
+      "median": 4326,
+      "mean": 5598,
       "max": 147908
     }
   }
