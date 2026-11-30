@@ -1,1 +1,31 @@
-{}
+{
+  "summarization": {
+    "input_csv": "Clean_Data/clean_data.csv",
+    "progress_csv": "Processed_Data/summaries_progress.csv",
+    "output_csv": "Processed_Data/summarized_data.csv",
+    "failed_csv": "Processed_Data/summaries_failed.csv",
+    "summary_path": "Processed_Data/summary.json",
+    "log_path": "Processed_Data/summarization.log",
+    "max_input_words": 500,
+    "max_sentences": 5,
+    "min_summary_chars": 60,
+    "temperature": 0.2,
+    "max_output_tokens": 250,
+    "request_timeout_seconds": 60,
+    "max_attempts_per_article": 4,
+    "prompt_template": "Summarize the following news article in at most {max_sentences} sentences.\nRules:\n- Use only facts that are written in the article. Do not add opinions or any information that is not in the article.\n- Keep the most important people, organisations, places, numbers and dates.\n- Write clear, plain English that can be understood without reading the article.\n- Do not repeat yourself.\n- Output only the summary text: no title, no heading, no bullet points.\n\nTitle: {title}\nDescription: {description}\n\nArticle:\n{content}",
+    "providers": [
+      {
+        "name": "openrouter-nemo",
+        "enabled": true,
+        "url": "https://openrouter.ai/api/v1/chat/completions",
+        "api_key_env": "OPENROUTER_API_KEY",
+        "model": "mistralai/mistral-nemo",
+        "parallel_requests": 40,
+        "requests_per_minute": 900,
+        "tokens_per_minute": 2000000,
+        "requests_per_day": 0
+      }
+    ]
+  }
+}

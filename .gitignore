@@ -232,3 +232,5 @@ Train-Test_Data/*.csv
 
 # Model files
 *.pt
+# Old experiment files (not part of the final pipeline)
+Processed_Data/*gemma*
