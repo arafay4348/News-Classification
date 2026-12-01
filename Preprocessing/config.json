@@ -27,5 +27,33 @@
         "requests_per_day": 0
       }
     ]
+  },
+  "features": {
+    "input_csv": "Processed_Data/summarized_data.csv",
+    "output_csv": "Processed_Data/processed_data.csv",
+    "embeddings_path": "Processed_Data/embeddings.npy",
+    "umap_cluster_path": "Processed_Data/umap_10d.npy",
+    "umap_2d_path": "Processed_Data/umap_2d.npy",
+    "summary_path": "Processed_Data/summary.json",
+    "log_path": "Processed_Data/features.log",
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "title_repeat": 2,
+    "max_summary_words": 200,
+    "batch_size": 64,
+    "normalize_embeddings": true,
+    "random_seed": 42,
+    "umap_cluster": {
+      "n_components": 10,
+      "n_neighbors": 15,
+      "min_dist": 0.0,
+      "metric": "cosine"
+    },
+    "umap_2d": {
+      "n_components": 2,
+      "n_neighbors": 15,
+      "min_dist": 0.1,
+      "metric": "cosine"
+    },
+    "sanity_check_examples": 5
   }
 }

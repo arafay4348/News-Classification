@@ -4,7 +4,7 @@ main.py - Entry point of the Preprocessing module.
 Steps of this module (PRD folder: Preprocessing/):
   summarize -> Step 3: article summaries with open-source LLM APIs   (summarizer.py)
   merge     -> Step 4: save clean + summarized data together          (this file)
-  features  -> Step 5: feature engineering                            (features.py, later)
+  features  -> Step 5: feature engineering (embeddings + UMAP)        (features.py)
   split     -> train / val / test split                               (split.py, later)
 
 How to run (from the News-Classification folder, venv active):
@@ -12,6 +12,7 @@ How to run (from the News-Classification folder, venv active):
     python Preprocessing/main.py summarize                 # all articles (resumes automatically)
     python Preprocessing/main.py summarize --providers openrouter-nemo
     python Preprocessing/main.py merge                     # build summarized_data.csv + summary.json
+    python Preprocessing/main.py features                  # embeddings + UMAP -> processed_data.csv
 """
 
 import argparse
@@ -189,6 +190,94 @@ def cmd_merge(args, cfg):
     print(f"Summary: {project_path(scfg['summary_path'])}")
 
 
+# ----------------------------------------------------------------------
+# features
+# ----------------------------------------------------------------------
+
+def cmd_features(args, cfg):
+    import numpy as np
+    from features import (build_text, embed_texts, nearest_neighbour_examples, reduce_umap,
+                          set_seed)
+
+    fcfg = cfg["features"]
+    log = setup_logger(project_path(fcfg["log_path"]))
+    for h in log.handlers:                       # show INFO on screen too for this step
+        h.setLevel(logging.INFO)
+    set_seed(fcfg["random_seed"])
+    started, t0 = now_iso(), time.time()
+
+    cols = ["id", "title", "source", "origin", "time", "section", "author", "summary"]
+    df = pd.read_csv(project_path(fcfg["input_csv"]), dtype=str, keep_default_na=False, usecols=cols)
+    if args.limit:
+        df = df.head(args.limit)
+    log.info(f"Loaded {len(df):,} articles")
+
+    # 1. text for the model
+    df["embedding_text"] = [build_text(t, s, fcfg["title_repeat"], fcfg["max_summary_words"])
+                            for t, s in zip(df["title"], df["summary"])]
+    empty = int((df["embedding_text"].str.strip() == "").sum())
+
+    # 2. embeddings (or reuse the saved file when only UMAP should be redone)
+    emb_path = project_path(fcfg["embeddings_path"])
+    if args.reuse_embeddings and os.path.exists(emb_path):
+        vectors = np.load(emb_path)
+        log.info(f"Reusing saved embeddings {vectors.shape}")
+    else:
+        vectors = embed_texts(df["embedding_text"].tolist(), fcfg["embedding_model"],
+                              fcfg["batch_size"], fcfg["normalize_embeddings"], log)
+        np.save(emb_path, vectors)
+    t_embed = time.time() - t0
+
+    # 3. UMAP
+    u_cluster = reduce_umap(vectors, fcfg["umap_cluster"], fcfg["random_seed"], log, "for clustering")
+    np.save(project_path(fcfg["umap_cluster_path"]), u_cluster)
+    u_2d = reduce_umap(vectors, fcfg["umap_2d"], fcfg["random_seed"], log, "2D for charts")
+    np.save(project_path(fcfg["umap_2d_path"]), u_2d)
+
+    # 4. processed_data.csv: article info + references to the stored vectors (+ 2D points)
+    df["embedding_row"] = np.arange(len(df))
+    df["umap_x"] = np.round(u_2d[:, 0], 4)
+    df["umap_y"] = np.round(u_2d[:, 1], 4)
+    out = project_path(fcfg["output_csv"])
+    df.to_csv(out, index=False, encoding="utf-8")
+
+    # 5. summary.json -> "features" section
+    norms = np.linalg.norm(vectors, axis=1)
+    data = {
+        "created_at": now_iso(), "started_at": started,
+        "minutes_total": round((time.time() - t0) / 60, 1),
+        "minutes_embeddings": round(t_embed / 60, 1),
+        "articles": len(df), "empty_texts": empty,
+        "representation": "sentence embeddings (semantic); TF-IDF not used",
+        "justification": ("Articles on the same topic often use different words; embeddings capture "
+                          "meaning while TF-IDF only counts exact words and produces very large sparse "
+                          "vectors that suit density-based clustering poorly."),
+        "input_text": f"title x{fcfg['title_repeat']} + summary (max {fcfg['max_summary_words']} words)",
+        "embedding_model": fcfg["embedding_model"],
+        "embedding_dimensions": int(vectors.shape[1]),
+        "normalized": bool(fcfg["normalize_embeddings"]),
+        "vector_norm_mean": round(float(norms.mean()), 4),
+        "dimensionality_reduction": {
+            "for_clustering": {**fcfg["umap_cluster"], "file": fcfg["umap_cluster_path"]},
+            "for_charts": {**fcfg["umap_2d"], "file": fcfg["umap_2d_path"]},
+        },
+        "files": {"processed_csv": fcfg["output_csv"], "embeddings": fcfg["embeddings_path"]},
+        "random_seed": fcfg["random_seed"],
+        "sanity_check_nearest_neighbours": nearest_neighbour_examples(
+            vectors, df["title"].tolist(), fcfg["sanity_check_examples"], fcfg["random_seed"]),
+    }
+    update_summary_json(project_path(fcfg["summary_path"]), "features", data)
+
+    log.info("-" * 60)
+    log.info(f"Articles: {len(df):,} | embedding dims: {vectors.shape[1]} | "
+             f"UMAP: {u_cluster.shape[1]}D + 2D | total {data['minutes_total']} min")
+    log.info(f"Saved: {out}")
+    for ex in data["sanity_check_nearest_neighbours"][:3]:
+        log.info(f"Example: {ex['article'][:80]}")
+        for nb in ex["most_similar"]:
+            log.info(f"    {nb['similarity']:.2f}  {nb['title'][:80]}")
+
+
 def main():
     parser = argparse.ArgumentParser(description="Preprocessing: summarization (+ features, split later)")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -196,6 +285,10 @@ def main():
     s.add_argument("--limit", type=int, help="only this many articles (for a first test)")
     s.add_argument("--providers", help="comma list of provider names from config.json")
     sub.add_parser("merge", help="join summaries with the clean data")
+    f = sub.add_parser("features", help="embeddings + UMAP (Step 5)")
+    f.add_argument("--limit", type=int, help="only the first N articles (quick test)")
+    f.add_argument("--reuse-embeddings", action="store_true",
+                   help="do not recompute embeddings, only redo UMAP")
     args = parser.parse_args()
 
     cfg = load_config()
@@ -203,6 +296,8 @@ def main():
         cmd_summarize(args, cfg)
     elif args.command == "merge":
         cmd_merge(args, cfg)
+    elif args.command == "features":
+        cmd_features(args, cfg)
 
 
 if __name__ == "__main__":

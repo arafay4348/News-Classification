@@ -108,5 +108,128 @@
         }
       }
     ]
+  },
+  "features": {
+    "created_at": "2026-12-01T04:32:29+00:00",
+    "started_at": "2026-12-01T03:10:15+00:00",
+    "minutes_total": 82.2,
+    "minutes_embeddings": 74.7,
+    "articles": 58079,
+    "empty_texts": 0,
+    "representation": "sentence embeddings (semantic); TF-IDF not used",
+    "justification": "Articles on the same topic often use different words; embeddings capture meaning while TF-IDF only counts exact words and produces very large sparse vectors that suit density-based clustering poorly.",
+    "input_text": "title x2 + summary (max 200 words)",
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "embedding_dimensions": 384,
+    "normalized": true,
+    "vector_norm_mean": 1.0,
+    "dimensionality_reduction": {
+      "for_clustering": {
+        "n_components": 10,
+        "n_neighbors": 15,
+        "min_dist": 0.0,
+        "metric": "cosine",
+        "file": "Processed_Data/umap_10d.npy"
+      },
+      "for_charts": {
+        "n_components": 2,
+        "n_neighbors": 15,
+        "min_dist": 0.1,
+        "metric": "cosine",
+        "file": "Processed_Data/umap_2d.npy"
+      }
+    },
+    "files": {
+      "processed_csv": "Processed_Data/processed_data.csv",
+      "embeddings": "Processed_Data/embeddings.npy"
+    },
+    "random_seed": 42,
+    "sanity_check_nearest_neighbours": [
+      {
+        "article": "New method improves proton acceleration with high power laser",
+        "most_similar": [
+          {
+            "title": "Nonlinear compton scattering with a multi-petawatt laser producing ultra-bright gamma rays",
+            "similarity": 0.488
+          },
+          {
+            "title": "A milestone for laser plasma acceleration",
+            "similarity": 0.487
+          },
+          {
+            "title": "More control over plasma accelerators",
+            "similarity": 0.48
+          }
+        ]
+      },
+      {
+        "article": "TikTok settles major youth addiction lawsuit days before trial",
+        "most_similar": [
+          {
+            "title": "TikTok moves to settle a major social media addiction case shortly before trial.",
+            "similarity": 0.876
+          },
+          {
+            "title": "Snap, YouTube, and TikTok settle suit over harm to students",
+            "similarity": 0.786
+          },
+          {
+            "title": "The TikTok ban is back in court — in Meta’s antitrust trial",
+            "similarity": 0.709
+          }
+        ]
+      },
+      {
+        "article": "Alan Milburn is now the most powerful man in government",
+        "most_similar": [
+          {
+            "title": "How Milburn won over Labour on tackling rising youth unemployment",
+            "similarity": 0.688
+          },
+          {
+            "title": "Ministers vow to create new welfare system for young people as they back Milburn report",
+            "similarity": 0.685
+          },
+          {
+            "title": "Government backs welfare shake-up to prevent 'lost generation'",
+            "similarity": 0.68
+          }
+        ]
+      },
+      {
+        "article": "How the Moon is making days longer on Earth",
+        "most_similar": [
+          {
+            "title": "Why the day is 24 hours long: Astrophysicists reveal why Earth's day was a constant 19.5 hours for over a billion years",
+            "similarity": 0.657
+          },
+          {
+            "title": "Earthâs day isnât exactly 24 hours. The reason may lie deep inside the planet",
+            "similarity": 0.546
+          },
+          {
+            "title": "A Gravitational Battle Within the Earth Is Changing the Length of Days",
+            "similarity": 0.539
+          }
+        ]
+      },
+      {
+        "article": "Israel: Eisenkot lädt Netanjahu zu Koalitionsgesprächen ein",
+        "most_similar": [
+          {
+            "title": "Gadi Eisenkot zaprasza Likud Netanjahu na maraton rozmów koalicyjnych",
+            "similarity": 0.872
+          },
+          {
+            "title": "Izrael: Eisenkot „maratoni” koalíciós tárgyalásokra hívta Netanjahu Likudját",
+            "similarity": 0.869
+          },
+          {
+            "title": "Gadi Eisenkot invites Netanyahu's Likud party for coalition talks",
+            "similarity": 0.86
+          }
+        ]
+      }
+    ]
   }
 }
