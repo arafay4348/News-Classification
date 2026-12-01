@@ -1,1 +1,42 @@
-{}
+{
+  "input": {
+    "processed_csv": "Processed_Data/processed_data.csv",
+    "umap_cluster_path": "Processed_Data/umap_10d.npy",
+    "umap_2d_path": "Processed_Data/umap_2d.npy"
+  },
+  "output": {
+    "cluster_csv": "Cluster_Data/cluster_data.csv",
+    "cluster_info": "Cluster_Data/cluster_info.json",
+    "metrics_csv": "Cluster_Data/metrics.csv",
+    "summary_path": "Cluster_Data/summary.json",
+    "log_path": "Cluster_Data/clustering.log",
+    "plots_dir": "Cluster_Data/plots"
+  },
+  "random_seed": 42,
+  "metrics": {
+    "silhouette_sample_size": 10000
+  },
+  "kmeans": {
+    "k_values": [8, 12, 16, 20, 25, 30, 40, 50],
+    "n_init": 10
+  },
+  "hdbscan": {
+    "min_cluster_size_values": [150, 300, 600],
+    "min_samples": 10,
+    "cluster_selection_method": "eom"
+  },
+  "final": {
+    "method": "hdbscan",
+    "hdbscan_min_cluster_size": 300,
+    "kmeans_k": null
+  },
+  "noise": {
+    "strategy": "knn",
+    "n_neighbors": 15
+  },
+  "profile": {
+    "representative_titles": 10,
+    "top_words": 15,
+    "top_sources": 5
+  }
+}
