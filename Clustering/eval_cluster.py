@@ -183,3 +183,29 @@ def plot_cluster_sizes(profiles, path):
     fig.savefig(path, dpi=150)
     plt.close(fig)
     return True
+
+
+
+def plot_category_sizes(counts, path):
+    """Horizontal bars: articles per final category (Step 7)."""
+    plt = _plt()
+    if plt is None:
+        return False
+    names, sizes = list(counts.index), list(counts.values)
+    fig, ax = plt.subplots(figsize=(9, max(3.5, 0.4 * len(names) + 1)))
+    y = np.arange(len(names))[::-1]
+    ax.barh(y, sizes, color=SERIES[0], height=0.7)
+    for yi, s in zip(y, sizes):
+        ax.text(s, yi, f" {s:,}", va="center", fontsize=8, color=INK_2)
+    ax.set_yticks(y)
+    ax.set_yticklabels(names, fontsize=9, color=INK)
+    ax.set_xlabel("Articles", fontsize=9, color=INK_2)
+    ax.set_title("Articles per category", fontsize=12, color=INK, loc="left")
+    ax.margins(x=0.1)
+    _style(ax)
+    ax.grid(axis="y", visible=False)
+    fig.tight_layout()
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    fig.savefig(path, dpi=150)
+    plt.close(fig)
+    return True

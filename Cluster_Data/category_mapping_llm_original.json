@@ -1,0 +1,111 @@
+{
+  "categories": {
+    "Technology": {
+      "description": "News about innovations, gadgets, and digital trends",
+      "clusters": [
+        "3: AI Tech News",
+        "8: Product Recommendations",
+        "14: Smartphone News",
+        "15: Laptop Reviews",
+        "16: Social Media Regulation",
+        "17: Electric Vehicle News",
+        "21: Audio Technology",
+        "28: Smart Home Devices",
+        "38: Smartwatch News",
+        "42: Cyber Security Breaches",
+        "45: AI Data Centers"
+      ]
+    },
+    "Business": {
+      "description": "News about economy, finance, and industry developments",
+      "clusters": [
+        "2: Government Economic Plans",
+        "6: UAE Development News",
+        "18: Nvidia CEO Scandal",
+        "27: AI Tech Stocks",
+        "29: Trump's Crypto Ventures",
+        "31: Stock Market News",
+        "35: Trump Trade Tariffs"
+      ]
+    },
+    "Politics": {
+      "description": "News about government, policies, and political events",
+      "clusters": [
+        "1: Pakistan News",
+        "4: GOP Ethics Scandals",
+        "23: Spain Protests"
+      ]
+    },
+    "Health": {
+      "description": "News related to human health and wellness",
+      "clusters": [
+        "0: Health Research",
+        "25: Vaccine News",
+        "32: NHS Maternity Care",
+        "40: Mental Health Productivity"
+      ]
+    },
+    "Entertainment": {
+      "description": "News about arts, music, and celebrity culture",
+      "clusters": [
+        "12: Netflix Streaming News",
+        "13: Video Game News",
+        "19: Arts and Music",
+        "44: Bollywood Celebrity News",
+        "46: Royal Family News"
+      ]
+    },
+    "International": {
+      "description": "News about global events, conflicts, and diplomacy",
+      "clusters": [
+        "7: Iran Gulf Conflict",
+        "22: Ukraine Russia Conflict",
+        "30: Israel Gaza Conflict",
+        "34: US China Tensions"
+      ]
+    },
+    "Sports": {
+      "description": "News about various sports, teams, and athletes",
+      "clusters": [
+        "9: Football News",
+        "33: England vs Australia",
+        "37: F1 Title Race",
+        "41: India Pakistan Cricket"
+      ]
+    },
+    "Crime": {
+      "description": "News about law enforcement, justice, and safety",
+      "clusters": [
+        "5: Fatal Incidents",
+        "39: ICE Detentions"
+      ]
+    },
+    "Science": {
+      "description": "News about scientific discoveries and research",
+      "clusters": [
+        "10: New Species Discoveries",
+        "36: Quantum Physics Breakthroughs",
+        "43: Antarctic Climate Research"
+      ]
+    },
+    "Environment": {
+      "description": "News about climate change, conservation, and sustainability",
+      "clusters": [
+        "11: Climate Change"
+      ]
+    },
+    "Space": {
+      "description": "News about space exploration, astronomy, and related technologies",
+      "clusters": [
+        "20: Space Debris Crash",
+        "24: Space Discoveries"
+      ]
+    },
+    "Education": {
+      "description": "News about learning, schools, and educational policies",
+      "clusters": [
+        "26: Education Reforms"
+      ]
+    }
+  }
+}

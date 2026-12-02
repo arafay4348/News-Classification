@@ -984,5 +984,401 @@
       "Cluster_Data/plots/*.png"
     ],
     "random_seed": 42
+  },
+  "labeling": {
+    "created_at": "2026-12-02T05:07:35+00:00",
+    "model": "meta-llama/llama-3.3-70b-instruct (open-source, via OpenRouter API)",
+    "method": "A: the LLM named each cluster from its top words, main sources and 10 most typical headlines. B: the LLM grouped the cluster labels into 8-15 categories with rules (every cluster in exactly one category, no catch-all 'Other' class); broken rules were sent back to the LLM to fix. C: the mapping was reviewed by hand before applying.",
+    "llm_usage": {
+      "calls": 1,
+      "tokens_in": 1703,
+      "tokens_out": 818,
+      "model": "meta-llama/llama-3.3-70b-instruct",
+      "finished_at": "2026-12-02T04:53:30+00:00"
+    },
+    "n_clusters": 47,
+    "n_categories": 11,
+    "categories": [
+      {
+        "category_id": 0,
+        "name": "Business",
+        "size": 9048,
+        "pct": 15.58,
+        "clusters": [
+          "2: Government Economic Plans",
+          "6: UAE Development News",
+          "18: Nvidia CEO Scandal",
+          "27: AI Tech Stocks",
+          "29: Trump's Crypto Ventures",
+          "31: Stock Market News",
+          "35: Trump Trade Tariffs"
+        ]
+      },
+      {
+        "category_id": 1,
+        "name": "Politics",
+        "size": 8085,
+        "pct": 13.92,
+        "clusters": [
+          "1: Pakistan News",
+          "4: GOP Ethics Scandals",
+          "23: Spain Protests",
+          "26: Education Reforms",
+          "39: ICE Detentions"
+        ]
+      },
+      {
+        "category_id": 2,
+        "name": "Gadgets & Reviews",
+        "size": 6974,
+        "pct": 12.01,
+        "clusters": [
+          "8: Product Recommendations",
+          "14: Smartphone News",
+          "15: Laptop Reviews",
+          "21: Audio Technology",
+          "28: Smart Home Devices",
+          "38: Smartwatch News"
+        ]
+      },
+      {
+        "category_id": 3,
+        "name": "Technology",
+        "size": 6146,
+        "pct": 10.58,
+        "clusters": [
+          "3: AI Tech News",
+          "16: Social Media Regulation",
+          "17: Electric Vehicle News",
+          "42: Cyber Security Breaches",
+          "45: AI Data Centers"
+        ]
+      },
+      {
+        "category_id": 4,
+        "name": "Health",
+        "size": 5443,
+        "pct": 9.37,
+        "clusters": [
+          "0: Health Research",
+          "25: Vaccine News",
+          "32: NHS Maternity Care",
+          "40: Mental Health Productivity"
+        ]
+      },
+      {
+        "category_id": 5,
+        "name": "Entertainment",
+        "size": 5387,
+        "pct": 9.28,
+        "clusters": [
+          "12: Netflix Streaming News",
+          "13: Video Game News",
+          "19: Arts and Music",
+          "44: Bollywood Celebrity News",
+          "46: Royal Family News"
+        ]
+      },
+      {
+        "category_id": 6,
+        "name": "International",
+        "size": 4226,
+        "pct": 7.28,
+        "clusters": [
+          "7: Iran Gulf Conflict",
+          "22: Ukraine Russia Conflict",
+          "30: Israel Gaza Conflict",
+          "34: US China Tensions"
+        ]
+      },
+      {
+        "category_id": 7,
+        "name": "Science & Space",
+        "size": 4156,
+        "pct": 7.16,
+        "clusters": [
+          "10: New Species Discoveries",
+          "20: Space Debris Crash",
+          "24: Space Discoveries",
+          "36: Quantum Physics Breakthroughs"
+        ]
+      },
+      {
+        "category_id": 8,
+        "name": "Sports",
+        "size": 3710,
+        "pct": 6.39,
+        "clusters": [
+          "9: Football News",
+          "33: England vs Australia",
+          "37: F1 Title Race",
+          "41: India Pakistan Cricket"
+        ]
+      },
+      {
+        "category_id": 9,
+        "name": "Crime",
+        "size": 2536,
+        "pct": 4.37,
+        "clusters": [
+          "5: Fatal Incidents"
+        ]
+      },
+      {
+        "category_id": 10,
+        "name": "Environment",
+        "size": 2368,
+        "pct": 4.08,
+        "clusters": [
+          "11: Climate Change",
+          "43: Antarctic Climate Research"
+        ]
+      }
+    ],
+    "imbalance_ratio": 3.82,
+    "cluster_labels": [
+      {
+        "cluster_id": 0,
+        "label": "Health Research",
+        "size": 3550
+      },
+      {
+        "cluster_id": 1,
+        "label": "Pakistan News",
+        "size": 3251
+      },
+      {
+        "cluster_id": 2,
+        "label": "Government Economic Plans",
+        "size": 3141
+      },
+      {
+        "cluster_id": 3,
+        "label": "AI Tech News",
+        "size": 2951
+      },
+      {
+        "cluster_id": 4,
+        "label": "GOP Ethics Scandals",
+        "size": 2800
+      },
+      {
+        "cluster_id": 5,
+        "label": "Fatal Incidents",
+        "size": 2536
+      },
+      {
+        "cluster_id": 6,
+        "label": "UAE Development News",
+        "size": 2230
+      },
+      {
+        "cluster_id": 7,
+        "label": "Iran Gulf Conflict",
+        "size": 2151
+      },
+      {
+        "cluster_id": 8,
+        "label": "Product Recommendations",
+        "size": 2115
+      },
+      {
+        "cluster_id": 9,
+        "label": "Football News",
+        "size": 2004
+      },
+      {
+        "cluster_id": 10,
+        "label": "New Species Discoveries",
+        "size": 2003
+      },
+      {
+        "cluster_id": 11,
+        "label": "Climate Change",
+        "size": 1963
+      },
+      {
+        "cluster_id": 12,
+        "label": "Netflix Streaming News",
+        "size": 1897
+      },
+      {
+        "cluster_id": 13,
+        "label": "Video Game News",
+        "size": 1715
+      },
+      {
+        "cluster_id": 14,
+        "label": "Smartphone News",
+        "size": 1499
+      },
+      {
+        "cluster_id": 15,
+        "label": "Laptop Reviews",
+        "size": 1282
+      },
+      {
+        "cluster_id": 16,
+        "label": "Social Media Regulation",
+        "size": 1197
+      },
+      {
+        "cluster_id": 17,
+        "label": "Electric Vehicle News",
+        "size": 1138
+      },
+      {
+        "cluster_id": 18,
+        "label": "Nvidia CEO Scandal",
+        "size": 1021
+      },
+      {
+        "cluster_id": 19,
+        "label": "Arts and Music",
+        "size": 1017
+      },
+      {
+        "cluster_id": 20,
+        "label": "Space Debris Crash",
+        "size": 827
+      },
+      {
+        "cluster_id": 21,
+        "label": "Audio Technology",
+        "size": 799
+      },
+      {
+        "cluster_id": 22,
+        "label": "Ukraine Russia Conflict",
+        "size": 777
+      },
+      {
+        "cluster_id": 23,
+        "label": "Spain Protests",
+        "size": 765
+      },
+      {
+        "cluster_id": 24,
+        "label": "Space Discoveries",
+        "size": 730
+      },
+      {
+        "cluster_id": 25,
+        "label": "Vaccine News",
+        "size": 725
+      },
+      {
+        "cluster_id": 26,
+        "label": "Education Reforms",
+        "size": 713
+      },
+      {
+        "cluster_id": 27,
+        "label": "AI Tech Stocks",
+        "size": 712
+      },
+      {
+        "cluster_id": 28,
+        "label": "Smart Home Devices",
+        "size": 705
+      },
+      {
+        "cluster_id": 29,
+        "label": "Trump's Crypto Ventures",
+        "size": 688
+      },
+      {
+        "cluster_id": 30,
+        "label": "Israel Gaza Conflict",
+        "size": 676
+      },
+      {
+        "cluster_id": 31,
+        "label": "Stock Market News",
+        "size": 642
+      },
+      {
+        "cluster_id": 32,
+        "label": "NHS Maternity Care",
+        "size": 629
+      },
+      {
+        "cluster_id": 33,
+        "label": "England vs Australia",
+        "size": 623
+      },
+      {
+        "cluster_id": 34,
+        "label": "US China Tensions",
+        "size": 622
+      },
+      {
+        "cluster_id": 35,
+        "label": "Trump Trade Tariffs",
+        "size": 614
+      },
+      {
+        "cluster_id": 36,
+        "label": "Quantum Physics Breakthroughs",
+        "size": 596
+      },
+      {
+        "cluster_id": 37,
+        "label": "F1 Title Race",
+        "size": 592
+      },
+      {
+        "cluster_id": 38,
+        "label": "Smartwatch News",
+        "size": 574
+      },
+      {
+        "cluster_id": 39,
+        "label": "ICE Detentions",
+        "size": 556
+      },
+      {
+        "cluster_id": 40,
+        "label": "Mental Health Productivity",
+        "size": 539
+      },
+      {
+        "cluster_id": 41,
+        "label": "India Pakistan Cricket",
+        "size": 491
+      },
+      {
+        "cluster_id": 42,
+        "label": "Cyber Security Breaches",
+        "size": 491
+      },
+      {
+        "cluster_id": 43,
+        "label": "Antarctic Climate Research",
+        "size": 405
+      },
+      {
+        "cluster_id": 44,
+        "label": "Bollywood Celebrity News",
+        "size": 403
+      },
+      {
+        "cluster_id": 45,
+        "label": "AI Data Centers",
+        "size": 369
+      },
+      {
+        "cluster_id": 46,
+        "label": "Royal Family News",
+        "size": 355
+      }
+    ],
+    "output_files": [
+      "Cluster_Data/cluster_data.csv (cluster_label, category, category_id)",
+      "Cluster_Data/cluster_labels.json",
+      "Cluster_Data/category_mapping.json",
+      "Cluster_Data/categories.json",
+      "Cluster_Data/plots/category_sizes.png"
+    ]
   }
 }

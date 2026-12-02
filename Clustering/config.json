@@ -38,5 +38,23 @@
     "representative_titles": 10,
     "top_words": 15,
     "top_sources": 5
+  },
+    "labeling": {
+    "url": "https://openrouter.ai/api/v1/chat/completions",
+    "api_key_env": "OPENROUTER_API_KEY",
+    "model": "meta-llama/llama-3.3-70b-instruct",
+    "temperature": 0.0,
+    "seed": 42,
+    "max_output_tokens": 1500,
+    "timeout": 120,
+    "max_retries": 4,
+    "titles_per_cluster": 10,
+    "min_categories": 8,
+    "max_categories": 15,
+    "category_attempts": 3,
+    "labels_path": "Cluster_Data/cluster_labels.json",
+    "mapping_path": "Cluster_Data/category_mapping.json",
+    "categories_path": "Cluster_Data/categories.json",
+    "samples_per_category": 5
   }
 }

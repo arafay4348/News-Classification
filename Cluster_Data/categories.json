@@ -1,0 +1,225 @@
+[
+  {
+    "category_id": 0,
+    "name": "Business",
+    "description": "News about economy, finance, and industry developments",
+    "size": 9048,
+    "pct": 15.58,
+    "clusters": [
+      "2: Government Economic Plans",
+      "6: UAE Development News",
+      "18: Nvidia CEO Scandal",
+      "27: AI Tech Stocks",
+      "29: Trump's Crypto Ventures",
+      "31: Stock Market News",
+      "35: Trump Trade Tariffs"
+    ],
+    "sample_titles": [
+      "A timeline of Jensen Huang’s affair scandal, from quitting Nvidia to his return",
+      "Dubai Run: Salik announces revised toll rates for November 22",
+      "Use up your credit card points now, expert says—no matter if a 10% interest rate cap is enacted",
+      "Micron stock jumps 15% as soaring prices from memory crunch lead to quadrupling of revenue",
+      "Jensen Huang is out as NVIDIA CEO"
+    ]
+  },
+  {
+    "category_id": 1,
+    "name": "Politics",
+    "description": "Government, elections, political scandals, protests, immigration and education policy.",
+    "size": 8085,
+    "pct": 13.92,
+    "clusters": [
+      "1: Pakistan News",
+      "4: GOP Ethics Scandals",
+      "23: Spain Protests",
+      "26: Education Reforms",
+      "39: ICE Detentions"
+    ],
+    "sample_titles": [
+      "Govt, JI agree to form committees to recommend reduction in petroleum levy",
+      "‘Where is the floor for Donald Trump?’ asks CNN’s data guru onTrump’s poll collapse",
+      "Appeals court won't rehear Trump's appeal of E. Jean Carroll defamation, sexual abuse case",
+      "Ken Paxton's wife Angela attends his impeachment trial as witness says his alleged affair is \"relevant\"",
+      "In a first, ISI chief made national security adviser"
+    ]
+  },
+  {
+    "category_id": 2,
+    "name": "Gadgets & Reviews",
+    "description": "Consumer devices, product reviews and buying recommendations.",
+    "size": 6974,
+    "pct": 12.01,
+    "clusters": [
+      "8: Product Recommendations",
+      "14: Smartphone News",
+      "15: Laptop Reviews",
+      "21: Audio Technology",
+      "28: Smart Home Devices",
+      "38: Smartwatch News"
+    ],
+    "sample_titles": [
+      "A fully transparent Steam Deck could soon be yours with these new front plates",
+      "Dell's New 32-Inch UltraSharp Upgrades the Home Office Screen",
+      "Holiday retail sales are expected to top $1 trillion as inflation boosts growth",
+      "We got our hands on the Apple Watch",
+      "ASUS' ROG Phone II combines high-spec power with accessory spectacle (updated)"
+    ]
+  },
+  {
+    "category_id": 3,
+    "name": "Technology",
+    "description": "AI, the tech industry, social media, cyber security and electric vehicles.",
+    "size": 6146,
+    "pct": 10.58,
+    "clusters": [
+      "3: AI Tech News",
+      "16: Social Media Regulation",
+      "17: Electric Vehicle News",
+      "42: Cyber Security Breaches",
+      "45: AI Data Centers"
+    ],
+    "sample_titles": [
+      "Google's new AI summaries are now live in the UAE - Here's what they do",
+      "Judge sides with Anthropic to temporarily block the Pentagon’s ban",
+      "How online trends are disrupting the core of education - children’s safety",
+      "The Race to Build the DeepSeek of Europe Is On",
+      "FBI investigating potential breach of its crime database"
+    ]
+  },
+  {
+    "category_id": 4,
+    "name": "Health",
+    "description": "News related to human health and wellness",
+    "size": 5443,
+    "pct": 9.37,
+    "clusters": [
+      "0: Health Research",
+      "25: Vaccine News",
+      "32: NHS Maternity Care",
+      "40: Mental Health Productivity"
+    ],
+    "sample_titles": [
+      "The Salk polio vaccine: \"Greatest public health experiment in history\"",
+      "Ceramic tea set glazing affects health benefits of tea, finds new study",
+      "Emergency department in Guernsey use up 68% since 2019",
+      "Anthony Fauci Explains Why the US Still Hasn’t Beaten Covid",
+      "Researchers suggest new approach for testing treatments for osteoarthritis"
+    ]
+  },
+  {
+    "category_id": 5,
+    "name": "Entertainment",
+    "description": "News about arts, music, and celebrity culture",
+    "size": 5387,
+    "pct": 9.28,
+    "clusters": [
+      "12: Netflix Streaming News",
+      "13: Video Game News",
+      "19: Arts and Music",
+      "44: Bollywood Celebrity News",
+      "46: Royal Family News"
+    ],
+    "sample_titles": [
+      "Arjun Tendulkar's wife Saaniya Chandhok has two words for Sara Tendulkar",
+      "‘You can be any Bond you want’: the inside story of 007 First Light",
+      "Disney+ will unhinge its jaw and swallow Hulu in 2026",
+      "Sir Lenny Henry at 60: A career in pictures",
+      "Darren Hayes became famous overnight — 'but there were secrets'"
+    ]
+  },
+  {
+    "category_id": 6,
+    "name": "International",
+    "description": "News about global events, conflicts, and diplomacy",
+    "size": 4226,
+    "pct": 7.28,
+    "clusters": [
+      "7: Iran Gulf Conflict",
+      "22: Ukraine Russia Conflict",
+      "30: Israel Gaza Conflict",
+      "34: US China Tensions"
+    ],
+    "sample_titles": [
+      "US orders Lebanese diplomat to leave over posts about attack that killed 241 Americans",
+      "Iranian activist and Nobel Peace Prize winner Narges Mohammadi shares her story in memoir",
+      "Timeline: The US and Iran have reached a preliminary agreement to end the war. Here's how we got here",
+      "Trump, Xi, Putin to hold historic meeting in China: White House",
+      "Saudi-led coalition says Houthi ballistic missile intercepted over Riyadh"
+    ]
+  },
+  {
+    "category_id": 7,
+    "name": "Science & Space",
+    "description": "Scientific discoveries, physics, wildlife research and space exploration.",
+    "size": 4156,
+    "pct": 7.16,
+    "clusters": [
+      "10: New Species Discoveries",
+      "20: Space Debris Crash",
+      "24: Space Discoveries",
+      "36: Quantum Physics Breakthroughs"
+    ],
+    "sample_titles": [
+      "Predicting superconductor crystal structures with computer simulations",
+      "Dialing in the temperature needed for precise nuclear timekeeping",
+      "Unexpected benefits from food competitors",
+      "Extended habitability of exoplanets due to subglacial water",
+      "Mysterious âquantum echoâ in superconductors could unlock new tech"
+    ]
+  },
+  {
+    "category_id": 8,
+    "name": "Sports",
+    "description": "News about various sports, teams, and athletes",
+    "size": 3710,
+    "pct": 6.39,
+    "clusters": [
+      "9: Football News",
+      "33: England vs Australia",
+      "37: F1 Title Race",
+      "41: India Pakistan Cricket"
+    ],
+    "sample_titles": [
+      "Cards, chaos and controversy: How England just about clung on for Argentina victory",
+      "How brilliant Ben Earl transformed himself into England’s most important player",
+      "Fatima Sana wishes to see more Pakistani women in cricket",
+      "Cricket, squash, lacrosse and flag football all set for 2028 LA Olympics",
+      "Premier League: What do you want to know about your club?"
+    ]
+  },
+  {
+    "category_id": 9,
+    "name": "Crime",
+    "description": "Crimes, police cases, accidents and fatal incidents.",
+    "size": 2536,
+    "pct": 4.37,
+    "clusters": [
+      "5: Fatal Incidents"
+    ],
+    "sample_titles": [
+      "Lawyer tells court Brendan Nugent has rare neurological condition",
+      "2 killed, 3 injured as building’s roof caves in Karachi’s Lyari: officials",
+      "Egypt tanker fire kills 30, toll expected to rise",
+      "As Perth mother's death remains a mystery, police apologise to her family",
+      "South LA dog shot to death after biting deputy, sheriff's department says"
+    ]
+  },
+  {
+    "category_id": 10,
+    "name": "Environment",
+    "description": "Climate change, energy and climate research.",
+    "size": 2368,
+    "pct": 4.08,
+    "clusters": [
+      "11: Climate Change",
+      "43: Antarctic Climate Research"
+    ],
+    "sample_titles": [
+      "Homes across UK to get low- or no-interest loans to fund solar panels and heat pumps",
+      "Bill Gates Is Upbeat on Climate, Capitalism, and Even Politics",
+      "Deadlocked again? U.N. climate talks in Turkey go into overtime",
+      "What’s holding back Britain’s green revolution? – a visual story",
+      "Competition in South Africa’s electricity market: new law paves the way, but it won’t be a smooth ride"
+    ]
+  }
+]

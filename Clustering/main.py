@@ -16,16 +16,20 @@ How to run (from the News-Classification folder, venv active):
 """
 
 import argparse
+import json
 import os
 import time
 from datetime import datetime, timezone
 
 import numpy as np
 import pandas as pd
+from dotenv import load_dotenv
 
 from cluster import NOISE, centroids, reassign_noise, renumber_by_size, run_hdbscan, run_kmeans
-from eval_cluster import (cluster_profiles, compute_metrics, plot_cluster_sizes,
-                          plot_clusters_2d, plot_kmeans_selection)
+from eval_cluster import (cluster_profiles, compute_metrics, plot_category_sizes,
+                          plot_cluster_sizes, plot_clusters_2d, plot_kmeans_selection)
+from label_cluster import (LLMError, apply_mapping, check_categories, from_mapping_file,
+                           label_clusters, make_categories, to_mapping_file)
 from utils import (load_config, project_path, save_json, set_seed, setup_logger,
                    to_builtin, update_summary_json)
 
@@ -219,6 +223,128 @@ def cmd_cluster(args, cfg):
         log.info(f"  #{p['cluster_id']:<3} {p['size']:>5}  {', '.join(p['top_words'][:5])}")
     log.info(f"Saved: {project_path(out['cluster_csv'])}")
 
+# ----------------------------------------------------------------------
+# Step 7: label
+# ----------------------------------------------------------------------
+
+def cmd_label(args, cfg):
+    """A + B: name every cluster, then draft the categories (mapping file to review)."""
+    out, lcfg = cfg["output"], cfg["labeling"]
+    log = setup_logger(project_path("Cluster_Data/labeling.log"))
+    load_dotenv(project_path(".env"))
+    api_key = os.getenv(lcfg["api_key_env"])
+    if not api_key:
+        log.error(f"{lcfg['api_key_env']} not found in .env")
+        return
+    with open(project_path(out["cluster_info"]), "r", encoding="utf-8") as f:
+        profiles = json.load(f)
+    stats = {"calls": 0, "tokens_in": 0, "tokens_out": 0}
+    t0 = time.time()
+    log.info(f"Model: {lcfg['model']} | clusters: {len(profiles)}")
+
+    try:
+        labels = label_clusters(profiles, lcfg, api_key, project_path(lcfg["labels_path"]),
+                                log, stats, relabel=args.relabel)
+        log.info(f"All {len(labels)} clusters labelled. Grouping into "
+                 f"{lcfg['min_categories']}-{lcfg['max_categories']} categories ...")
+        categories, problems = make_categories(labels, lcfg, api_key, log, stats)
+    except LLMError as e:
+        log.error(f"LLM error: {e}")
+        return
+
+    save_json(project_path(lcfg["mapping_path"]), to_mapping_file(categories, labels))
+    by_id = {x["cluster_id"]: x for x in labels}
+    log.info("-" * 60)
+    for c in sorted(categories, key=lambda c: -sum(by_id[i]["size"] for i in c["cluster_ids"] if i in by_id)):
+        size = sum(by_id[i]["size"] for i in c["cluster_ids"] if i in by_id)
+        names = ", ".join(by_id[i]["label"] for i in c["cluster_ids"] if i in by_id)
+        log.info(f"{c['name']:<22} {size:>6,}  <- {names}")
+    log.info("-" * 60)
+    log.info(f"LLM calls: {stats['calls']} | tokens in/out: {stats['tokens_in']:,}/{stats['tokens_out']:,} "
+             f"| {time.time() - t0:.0f}s")
+    if problems:
+        log.warning(f"Still breaks rules, fix by hand: {problems}")
+    log.info(f"Review this file, then run 'apply': {project_path(lcfg['mapping_path'])}")
+    with open(project_path("Cluster_Data/labeling_stats.json"), "w", encoding="utf-8") as f:
+        json.dump({**stats, "model": lcfg["model"], "finished_at": now_iso()}, f, indent=2)
+
+
+# ----------------------------------------------------------------------
+# Step 7: apply
+# ----------------------------------------------------------------------
+
+def cmd_apply(args, cfg):
+    """D: read the reviewed mapping file and give every article its category."""
+    out, lcfg = cfg["output"], cfg["labeling"]
+    log = setup_logger(project_path("Cluster_Data/labeling.log"))
+    with open(project_path(lcfg["labels_path"]), "r", encoding="utf-8") as f:
+        labels = json.load(f)
+    with open(project_path(lcfg["mapping_path"]), "r", encoding="utf-8") as f:
+        categories = from_mapping_file(json.load(f))
+
+    problems = check_categories(categories, [x["cluster_id"] for x in labels],
+                                lcfg["min_categories"], lcfg["max_categories"])
+    if problems:
+        for p in problems:
+            log.error(f"Mapping file problem: {p}")
+        log.error("Fix category_mapping.json and run apply again.")
+        return
+
+    df = pd.read_csv(project_path(out["cluster_csv"]))
+    df = df.drop(columns=[c for c in ("cluster_label", "category", "category_id") if c in df])
+    df, order = apply_mapping(df, labels, categories)
+    df.to_csv(project_path(out["cluster_csv"]), index=False, encoding="utf-8")
+
+    # categories.json: id -> name, used later by the classifier (Step 8)
+    counts = df["category"].value_counts()
+    desc = {c["name"]: c["description"] for c in categories}
+    by_id = {x["cluster_id"]: x for x in labels}
+    cat_info = []
+    for i, name in enumerate(order):
+        sub = df[df["category"] == name]
+        core = sub[~sub["was_noise"]]
+        cat_info.append({
+            "category_id": i, "name": name, "description": desc.get(name, ""),
+            "size": int(counts[name]), "pct": round(100 * counts[name] / len(df), 2),
+            "clusters": [f"{cid}: {by_id[cid]['label']}" for cid in sorted(sub["cluster_id"].unique())],
+            "sample_titles": core.sample(min(lcfg["samples_per_category"], len(core)),
+                                         random_state=cfg["random_seed"])["title"].tolist(),
+        })
+    save_json(project_path(lcfg["categories_path"]), cat_info)
+    plot_category_sizes(counts, os.path.join(project_path(out["plots_dir"]), "category_sizes.png"))
+
+    stats = {}
+    stats_path = project_path("Cluster_Data/labeling_stats.json")
+    if os.path.exists(stats_path):
+        with open(stats_path, "r", encoding="utf-8") as f:
+            stats = json.load(f)
+    update_summary_json(project_path(out["summary_path"]), "labeling", to_builtin({
+        "created_at": now_iso(),
+        "model": lcfg["model"] + " (open-source, via OpenRouter API)",
+        "method": ("A: the LLM named each cluster from its top words, main sources and "
+                   f"{lcfg['titles_per_cluster']} most typical headlines. "
+                   "B: the LLM grouped the cluster labels into "
+                   f"{lcfg['min_categories']}-{lcfg['max_categories']} categories with rules "
+                   "(every cluster in exactly one category, no catch-all 'Other' class); "
+                   "broken rules were sent back to the LLM to fix. "
+                   "C: the mapping was reviewed by hand before applying."),
+        "llm_usage": stats,
+        "n_clusters": len(labels), "n_categories": len(order),
+        "categories": [{k: c[k] for k in ("category_id", "name", "size", "pct", "clusters")}
+                       for c in cat_info],
+        "imbalance_ratio": round(float(counts.max() / counts.min()), 2),
+        "cluster_labels": [{k: x[k] for k in ("cluster_id", "label", "size")} for x in labels],
+        "output_files": [out["cluster_csv"] + " (cluster_label, category, category_id)",
+                         lcfg["labels_path"], lcfg["mapping_path"], lcfg["categories_path"],
+                         out["plots_dir"] + "/category_sizes.png"],
+    }))
+
+    log.info("-" * 60)
+    for c in cat_info:
+        log.info(f"{c['category_id']:>2}  {c['name']:<22} {c['size']:>6,}  ({c['pct']}%)")
+    log.info(f"Categories: {len(order)} | biggest/smallest = {counts.max() / counts.min():.1f}x")
+    log.info(f"Saved: {project_path(out['cluster_csv'])}")
+
 
 def main():
     parser = argparse.ArgumentParser(description="Step 6: clustering")
@@ -227,10 +353,17 @@ def main():
     p.add_argument("--limit", type=int, default=None, help="use only the first N articles (test)")
     p.add_argument("--method", choices=["hdbscan", "kmeans"], default=None,
                    help="override config.json final.method")
+    p = sub.add_parser("label", help="Step 7: LLM names clusters + drafts categories")
+    p.add_argument("--relabel", action="store_true", help="ignore saved cluster labels, ask again")
+    sub.add_parser("apply", help="Step 7: apply the reviewed category_mapping.json")
     args = parser.parse_args()
     cfg = load_config()
     if args.command == "cluster":
         cmd_cluster(args, cfg)
+    elif args.command == "label":
+        cmd_label(args, cfg)
+    elif args.command == "apply":
+        cmd_apply(args, cfg)
 
 
 if __name__ == "__main__":

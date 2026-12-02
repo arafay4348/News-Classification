@@ -1,0 +1,7 @@
+{
+  "calls": 1,
+  "tokens_in": 1703,
+  "tokens_out": 818,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "finished_at": "2026-12-02T04:53:30+00:00"
+}
