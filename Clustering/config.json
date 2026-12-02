@@ -1,7 +1,7 @@
 {
   "input": {
     "processed_csv": "Processed_Data/processed_data.csv",
-    "umap_cluster_path": "Processed_Data/umap_10d.npy",
+    "embeddings_path": "Processed_Data/embeddings.npy",
     "umap_2d_path": "Processed_Data/umap_2d.npy"
   },
   "output": {
@@ -14,32 +14,50 @@
   },
   "random_seed": 42,
   "metrics": {
-    "silhouette_sample_size": 10000
+    "silhouette_sample_size": 10000,
+    "silhouette_metric": "cosine"
   },
   "kmeans": {
-    "k_values": [8, 12, 16, 20, 25, 30, 40, 50],
-    "n_init": 10
+    "k_values": [
+      8,
+      10,
+      11,
+      12,
+      15,
+      18,
+      20,
+      25,
+      30
+    ],
+    "n_init": 10,
+    "max_k_for_final": 15,
+    "final_k": null,
+    "stability_seeds": [
+      1,
+      2,
+      3
+    ]
   },
   "hdbscan": {
-    "min_cluster_size_values": [150, 300, 600],
-    "min_samples": 10,
-    "cluster_selection_method": "eom"
-  },
-  "final": {
-    "method": "hdbscan",
-    "hdbscan_min_cluster_size": 300,
-    "kmeans_k": null
-  },
-  "noise": {
-    "strategy": "knn",
-    "n_neighbors": 15
+    "enabled": true,
+    "sample_size": 10000,
+    "settings": [
+      {
+        "min_cluster_size": 50,
+        "min_samples": 5
+      },
+      {
+        "min_cluster_size": 50,
+        "min_samples": 10
+      }
+    ]
   },
   "profile": {
     "representative_titles": 10,
     "top_words": 15,
     "top_sources": 5
   },
-    "labeling": {
+  "labeling": {
     "url": "https://openrouter.ai/api/v1/chat/completions",
     "api_key_env": "OPENROUTER_API_KEY",
     "model": "meta-llama/llama-3.3-70b-instruct",

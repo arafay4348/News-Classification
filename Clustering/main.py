@@ -1,122 +1,115 @@
 """
 main.py - Entry point of the Clustering module (Step 6).
 
+Clustering runs directly on the 384D MiniLM embeddings (no dimension reduction).
+UMAP 2D is used only to draw the picture.
+
 What it does:
-  1. loads the 10D UMAP vectors from Step 5
+  1. loads embeddings.npy (58,079 x 384, normalized)
   2. tries KMeans (centroid-based) for several k
-  3. tries HDBSCAN (density-based) for several min_cluster_size values
-  4. compares all of them with Silhouette / Davies-Bouldin / Calinski-Harabasz
-  5. builds the final clustering (config.json -> "final"), handles noise
+  3. tries HDBSCAN (density-based) on a sample, for comparison
+  4. picks the final k: best silhouette among k <= max_k_for_final
+  5. checks the final k with other random seeds (stability)
   6. saves cluster_data.csv, cluster_info.json, metrics.csv, charts, summary.json
 
 How to run (from the News-Classification folder, venv active):
     python Clustering/main.py cluster --limit 5000     # quick test
     python Clustering/main.py cluster                  # all articles
-    python Clustering/main.py cluster --method kmeans  # final = KMeans instead
+    python Clustering/main.py cluster --k 11           # force a k
+
+Step 7 (cluster labelling with an LLM):
+    python Clustering/main.py label                    # name clusters + draft categories
+    (review / edit Cluster_Data/category_mapping.json)
+    python Clustering/main.py apply                    # give every article its category
 """
 
 import argparse
 import json
 import os
 import time
-from datetime import datetime, timezone
 
 import numpy as np
 import pandas as pd
 from dotenv import load_dotenv
 
-from cluster import NOISE, centroids, reassign_noise, renumber_by_size, run_hdbscan, run_kmeans
+from cluster import (centroid_confidence, renumber_by_size, run_hdbscan, run_kmeans,
+                     seed_stability)
 from eval_cluster import (cluster_profiles, compute_metrics, plot_category_sizes,
                           plot_cluster_sizes, plot_clusters_2d, plot_kmeans_selection)
 from label_cluster import (LLMError, apply_mapping, check_categories, from_mapping_file,
                            label_clusters, make_categories, to_mapping_file)
-from utils import (load_config, project_path, save_json, set_seed, setup_logger,
+from utils import (load_config, now_iso, project_path, save_json, set_seed, setup_logger,
                    to_builtin, update_summary_json)
 
 CSV_COLUMNS = ["id", "title", "source", "origin", "time", "author", "section", "summary",
                "embedding_row"]
 
 
-def now_iso():
-    return datetime.now(timezone.utc).isoformat(timespec="seconds")
-
-
 def load_data(cfg, limit, log):
-    X = np.load(project_path(cfg["input"]["umap_cluster_path"]))
+    E = np.load(project_path(cfg["input"]["embeddings_path"]))
     xy = np.load(project_path(cfg["input"]["umap_2d_path"]))
     df = pd.read_csv(project_path(cfg["input"]["processed_csv"]), usecols=CSV_COLUMNS)
-    # make sure row i of the CSV is row i of the vectors
-    X, xy = X[df["embedding_row"].values], xy[df["embedding_row"].values]
-    total = len(df)
+    rows = df["embedding_row"].values                  # row i of the CSV = row i of the vectors
+    E, xy = E[rows].astype(np.float32), xy[rows]
+    E /= np.linalg.norm(E, axis=1, keepdims=True)      # make sure length = 1 (cosine)
     if limit:
-        df, X, xy = df.iloc[:limit].reset_index(drop=True), X[:limit], xy[:limit]
-    log.info(f"Loaded {len(df):,} articles | vectors {X.shape}")
-    return df, X, xy, total
+        df, E, xy = df.iloc[:limit].reset_index(drop=True), E[:limit], xy[:limit]
+    log.info(f"Loaded {len(df):,} articles | embeddings {E.shape} (no dimension reduction)")
+    return df, E, xy
 
 
-def try_candidates(X, cfg, scale, log):
-    """Run every KMeans k and every HDBSCAN size, return metric rows + labels."""
-    seed, sample = cfg["random_seed"], cfg["metrics"]["silhouette_sample_size"]
-    rows, labels_by_key = [], {}
-
+def try_kmeans(E, cfg, log):
+    seed, mcfg = cfg["random_seed"], cfg["metrics"]
+    rows, runs = [], {}
     for k in cfg["kmeans"]["k_values"]:
-        if k >= len(X):
+        if k >= len(E):
             continue
         t = time.time()
-        labels, _ = run_kmeans(X, k, seed, cfg["kmeans"]["n_init"])
-        m = compute_metrics(X, labels, sample, seed)
-        row = {"method": "kmeans", "k_or_min_size": k, **m,
-               "silhouette_all_points": m["silhouette"], "seconds": round(time.time() - t, 1)}
+        labels, centres = run_kmeans(E, k, seed, cfg["kmeans"]["n_init"])
+        m = compute_metrics(E, labels, mcfg["silhouette_sample_size"], seed, mcfg["silhouette_metric"])
+        sizes = np.bincount(labels)
+        row = {"method": "kmeans", "k": k, **m, "min_size": int(sizes.min()),
+               "max_size": int(sizes.max()), "seconds": round(time.time() - t, 1)}
         rows.append(row)
-        labels_by_key[("kmeans", k)] = labels
-        log.info(f"KMeans  k={k:<4} silhouette={m['silhouette']:.3f}  DB={m['davies_bouldin']:.3f}  "
-                 f"CH={m['calinski_harabasz']:,.0f}  ({row['seconds']}s)")
-
-    h = cfg["hdbscan"]
-    for size in h["min_cluster_size_values"]:
-        size_used = max(10, int(size * scale))
-        t = time.time()
-        labels, prob = run_hdbscan(X, size_used, h["min_samples"], h["cluster_selection_method"])
-        m = compute_metrics(X, labels, sample, seed)
-        sil_all = None
-        if m["n_clusters"] >= 2:                     # fair comparison with KMeans:
-            full, _, _ = reassign_noise(X, labels, cfg["noise"]["n_neighbors"])
-            sil_all = compute_metrics(X, full, sample, seed)["silhouette"]
-        row = {"method": "hdbscan", "k_or_min_size": size_used, **m,
-               "silhouette_all_points": sil_all, "seconds": round(time.time() - t, 1)}
-        rows.append(row)
-        labels_by_key[("hdbscan", size_used)] = (labels, prob)
-        log.info(f"HDBSCAN min_size={size_used:<4} clusters={m['n_clusters']:<3} noise={m['noise_pct']:.1f}%  "
-                 f"silhouette(core)={m['silhouette'] or 0:.3f}  silhouette(all)={sil_all or 0:.3f}  "
+        runs[k] = (labels, centres)
+        log.info(f"KMeans k={k:<3} silhouette={m['silhouette']:.4f}  DB={m['davies_bouldin']:.3f}  "
+                 f"CH={m['calinski_harabasz']:,.0f}  sizes {row['min_size']}-{row['max_size']}  "
                  f"({row['seconds']}s)")
-    return rows, labels_by_key
+    return rows, runs
 
 
-def choose_final(X, cfg, method, rows, labels_by_key, scale, log):
-    """Build the final labels. Returns labels, was_noise, confidence, info dict."""
-    seed = cfg["random_seed"]
-    fin = cfg["final"]
-    if method == "kmeans":
-        km_rows = [r for r in rows if r["method"] == "kmeans"]
-        k = fin["kmeans_k"] or max(km_rows, key=lambda r: r["silhouette"])["k_or_min_size"]
-        labels = labels_by_key.get(("kmeans", k))
-        if labels is None:
-            labels, _ = run_kmeans(X, k, seed, cfg["kmeans"]["n_init"])
-        labels = renumber_by_size(labels)
-        return labels, np.zeros(len(X), bool), np.ones(len(X)), {"method": "kmeans", "k": k}
+def try_hdbscan(E, cfg, log):
+    """Density-based comparison on a random sample (HDBSCAN is very slow in 384D)."""
+    h = cfg["hdbscan"]
+    if not h["enabled"]:
+        return []
+    seed, mcfg = cfg["random_seed"], cfg["metrics"]
+    rng = np.random.default_rng(seed)
+    idx = rng.choice(len(E), min(h["sample_size"], len(E)), replace=False)
+    rows = []
+    for s in h["settings"]:
+        t = time.time()
+        labels = run_hdbscan(E[idx], s["min_cluster_size"], s["min_samples"])
+        m = compute_metrics(E[idx], labels, mcfg["silhouette_sample_size"], seed, mcfg["silhouette_metric"])
+        row = {"method": "hdbscan", "sample_size": len(idx), **s, **m,
+               "seconds": round(time.time() - t, 1)}
+        rows.append(row)
+        log.info(f"HDBSCAN (sample {len(idx):,}) min_size={s['min_cluster_size']} "
+                 f"min_samples={s['min_samples']}: clusters={m['n_clusters']} "
+                 f"noise={m['noise_pct']:.1f}%  ({row['seconds']}s)")
+    return rows
 
-    size = max(10, int(fin["hdbscan_min_cluster_size"] * scale))
-    if ("hdbscan", size) in labels_by_key:
-        raw, prob = labels_by_key[("hdbscan", size)]
-    else:
-        h = cfg["hdbscan"]
-        raw, prob = run_hdbscan(X, size, h["min_samples"], h["cluster_selection_method"])
-    labels, was_noise, conf = reassign_noise(X, raw, cfg["noise"]["n_neighbors"])
-    labels, raw = renumber_by_size(labels, also=raw)     # numbering by final size
-    conf[~was_noise] = prob[~was_noise]               # core points: HDBSCAN strength
-    log.info(f"Noise handling: {was_noise.sum():,} noise articles given the cluster of their "
-             f"{cfg['noise']['n_neighbors']} nearest neighbours")
-    return labels, was_noise, conf, {"method": "hdbscan", "min_cluster_size": size, "raw_labels": raw}
+
+def choose_k(rows, cfg, forced_k):
+    if forced_k:
+        return forced_k, f"k={forced_k} given on the command line"
+    kc = cfg["kmeans"]
+    if kc["final_k"]:
+        return kc["final_k"], f"k={kc['final_k']} set in config.json"
+    allowed = [r for r in rows if r["k"] <= kc["max_k_for_final"]]
+    best = max(allowed, key=lambda r: r["silhouette"])
+    return best["k"], (f"highest silhouette among k <= {kc['max_k_for_final']} "
+                       f"(the project wants at most {kc['max_k_for_final']} clusters)")
 
 
 def cmd_cluster(args, cfg):
@@ -124,32 +117,38 @@ def cmd_cluster(args, cfg):
     log = setup_logger(project_path(out["log_path"]))
     set_seed(cfg["random_seed"])
     started, t0 = now_iso(), time.time()
+    seed, mcfg = cfg["random_seed"], cfg["metrics"]
 
-    df, X, xy, total = load_data(cfg, args.limit, log)
-    scale = len(X) / total                            # smaller test run -> smaller min_cluster_size
-    method = args.method or cfg["final"]["method"]
+    df, E, xy = load_data(cfg, args.limit, log)
 
-    # 1) compare candidates
-    rows, labels_by_key = try_candidates(X, cfg, scale, log)
-    metrics_df = pd.DataFrame(rows)
-    os.makedirs(os.path.dirname(project_path(out["metrics_csv"])), exist_ok=True)
-    metrics_df.to_csv(project_path(out["metrics_csv"]), index=False)
+    # 1) compare
+    km_rows, runs = try_kmeans(E, cfg, log)
+    hdb_rows = try_hdbscan(E, cfg, log)
+    pd.DataFrame(km_rows + hdb_rows).to_csv(project_path(out["metrics_csv"]), index=False)
 
-    # 2) final clustering + noise handling
-    labels, was_noise, conf, info = choose_final(X, cfg, method, rows, labels_by_key, scale, log)
-    seed, sample = cfg["random_seed"], cfg["metrics"]["silhouette_sample_size"]
-    final_core = compute_metrics(X, info["raw_labels"], sample, seed) if method == "hdbscan" else None
-    final_all = compute_metrics(X, labels, sample, seed)
+    # 2) final KMeans
+    k, why_k = choose_k(km_rows, cfg, args.k)
+    if k in runs:
+        labels, centres = runs[k]
+    else:
+        labels, centres = run_kmeans(E, k, seed, cfg["kmeans"]["n_init"])
+    labels, centres = renumber_by_size(labels, centres)
+    similarity, margin = centroid_confidence(E, labels, centres)
+    final = compute_metrics(E, labels, mcfg["silhouette_sample_size"], seed, mcfg["silhouette_metric"])
+    log.info(f"Final k={k} ({why_k})")
+    stab_mean, stab_all = seed_stability(E, k, labels, cfg["kmeans"]["stability_seeds"],
+                                         cfg["kmeans"]["n_init"])
+    log.info(f"Seed stability (Adjusted Rand Index vs seeds {cfg['kmeans']['stability_seeds']}): "
+             f"{stab_mean:.3f}")
 
-    # 3) cluster profiles (input for Step 7 labelling)
-    centres = centroids(X, labels)
-    profiles = cluster_profiles(df, X, labels, was_noise, centres, cfg["profile"])
+    # 3) profiles (input for Step 7)
+    profiles = cluster_profiles(df, labels, similarity, cfg["profile"])
 
     # 4) save data
     result = df.copy()
     result["cluster_id"] = labels
-    result["was_noise"] = was_noise
-    result["cluster_confidence"] = np.round(conf, 3)
+    result["centroid_similarity"] = np.round(similarity, 4)
+    result["margin"] = np.round(margin, 4)
     result["umap_x"], result["umap_y"] = xy[:, 0].round(4), xy[:, 1].round(4)
     result.to_csv(project_path(out["cluster_csv"]), index=False, encoding="utf-8")
     save_json(project_path(out["cluster_info"]), to_builtin(profiles))
@@ -157,71 +156,73 @@ def cmd_cluster(args, cfg):
     # 5) charts
     pdir = project_path(out["plots_dir"])
     os.makedirs(pdir, exist_ok=True)
-    km_rows = [r for r in rows if r["method"] == "kmeans"]
-    plots = {
-        "kmeans_k_selection": plot_kmeans_selection(km_rows, os.path.join(pdir, "kmeans_k_selection.png")),
-        "clusters_2d": plot_clusters_2d(xy, labels, profiles, os.path.join(pdir, "clusters_2d.png")),
-        "cluster_sizes": plot_cluster_sizes(profiles, os.path.join(pdir, "cluster_sizes.png")),
-    }
-    if not all(plots.values()):
+    ok = [plot_kmeans_selection(km_rows, k, os.path.join(pdir, "kmeans_k_selection.png")),
+          plot_clusters_2d(xy, labels, profiles, os.path.join(pdir, "clusters_2d.png")),
+          plot_cluster_sizes(profiles, os.path.join(pdir, "cluster_sizes.png"))]
+    if not all(ok):
         log.warning("Charts skipped: install matplotlib  (pip install matplotlib)")
 
     # 6) summary.json
     sizes = np.array([p["size"] for p in profiles])
-    best_km = max(km_rows, key=lambda r: r["silhouette"]) if km_rows else None
+    low_margin = float((margin < 0.02).mean())
+    hdb_noise = [r["noise_pct"] for r in hdb_rows]
     summary = {
         "created_at": now_iso(), "started_at": started,
         "minutes_total": round((time.time() - t0) / 60, 1),
-        "input": cfg["input"]["umap_cluster_path"] + " (UMAP 10D of MiniLM embeddings)",
+        "input": cfg["input"]["embeddings_path"] + " (MiniLM, 384 dimensions, normalized)",
+        "dimension_reduction": "none - clustering runs on the full 384D embeddings; "
+                               "UMAP 2D is used only for the chart",
         "articles": len(df),
         "algorithms_compared": {
-            "centroid_based": "KMeans, k = " + ", ".join(map(str, cfg["kmeans"]["k_values"])),
-            "density_based": "HDBSCAN, min_cluster_size = "
-                             + ", ".join(map(str, cfg["hdbscan"]["min_cluster_size_values"]))
-                             + f", min_samples = {cfg['hdbscan']['min_samples']}",
+            "centroid_based": "KMeans on all articles, k = "
+                              + ", ".join(str(r["k"]) for r in km_rows),
+            "density_based": (f"HDBSCAN on a random sample of {cfg['hdbscan']['sample_size']:,} "
+                              "articles (too slow on all 58k in 384D)") if hdb_rows else "not run",
         },
-        "candidates": rows,
-        "best_kmeans": {"k": best_km["k_or_min_size"], "silhouette": best_km["silhouette"],
-                        "davies_bouldin": best_km["davies_bouldin"]} if best_km else None,
-        "final_method": {k: v for k, v in info.items() if k != "raw_labels"},
-        "why_final_method": (
-            "HDBSCAN finds topics of any shape and size without fixing k, and separates "
-            "articles that fit no topic (noise) instead of forcing them into a cluster. "
-            "On its core points it scores a higher silhouette than every KMeans run, and its "
-            "clusters are more topic-pure. KMeans gets a higher silhouette only when HDBSCAN's "
-            "noise is counted after reassignment, because noise points sit between topics."
-        ) if method == "hdbscan" else "KMeans chosen in config / command line.",
-        "noise_handling": (
-            f"{int(was_noise.sum()):,} noise articles ({100 * was_noise.mean():.1f}%) were not "
-            f"dropped and no 'Other' class was made. Each one got the cluster that most of its "
-            f"{cfg['noise']['n_neighbors']} nearest clustered neighbours belong to "
-            "(k-nearest-neighbour vote). Column was_noise marks them and cluster_confidence "
-            "holds the vote share, so they can be filtered later."
-        ) if method == "hdbscan" else "KMeans has no noise: every article is in a cluster.",
-        "final_metrics_core_points": final_core,
-        "final_metrics_all_points": final_all,
+        "kmeans_candidates": km_rows,
+        "hdbscan_candidates": hdb_rows,
+        "final_method": "KMeans",
+        "final_k": k,
+        "why_this_k": why_k,
+        "why_kmeans": (
+            "In 384 dimensions every article is almost equally far from every other one, so "
+            "density-based HDBSCAN finds very few dense regions: on the sample it marked "
+            + (f"{min(hdb_noise):.0f}-{max(hdb_noise):.0f}% " if hdb_noise else "most ")
+            + "of the articles as noise and found only a handful of clusters. KMeans assigns "
+            "every article to its nearest centre, works well with normalized embeddings "
+            "(Euclidean = cosine ranking) and runs in seconds."
+        ),
+        "noise_handling": "KMeans has no noise label: every article is in a cluster. Articles "
+                          "that sit between two clusters have a small 'margin' column, so they "
+                          "can be filtered later.",
+        "final_metrics": final,
+        "seed_stability_ari": {"mean": round(stab_mean, 4), "per_seed": stab_all},
+        "confidence": {
+            "mean_centroid_similarity": round(float(similarity.mean()), 4),
+            "pct_low_margin_below_0.02": round(100 * low_margin, 2),
+        },
         "cluster_sizes": {"n_clusters": len(profiles), "min": int(sizes.min()),
                           "max": int(sizes.max()), "median": int(np.median(sizes))},
+        "metric_note": "Silhouette in 384D is naturally small; it is used to compare k values "
+                       "with each other, not as an absolute quality score.",
         "clusters": [{"cluster_id": p["cluster_id"], "size": p["size"],
                       "top_words": p["top_words"][:6],
                       "examples": p["representative_titles"][:3]} for p in profiles],
         "output_files": [out["cluster_csv"], out["cluster_info"], out["metrics_csv"],
                          out["plots_dir"] + "/*.png"],
-        "random_seed": cfg["random_seed"],
+        "random_seed": seed,
     }
     update_summary_json(project_path(out["summary_path"]), "clustering", to_builtin(summary))
 
     # 7) screen report
     log.info("-" * 60)
-    log.info(f"Final: {method.upper()} | clusters: {len(profiles)} | noise reassigned: "
-             f"{int(was_noise.sum()):,} ({100 * was_noise.mean():.1f}%) | "
-             f"sizes {sizes.min()}-{sizes.max()} | {summary['minutes_total']} min")
-    if final_core:
-        log.info(f"Core points : silhouette={final_core['silhouette']}  DB={final_core['davies_bouldin']}")
-    log.info(f"All points  : silhouette={final_all['silhouette']}  DB={final_all['davies_bouldin']}")
-    for p in profiles[:10]:
-        log.info(f"  #{p['cluster_id']:<3} {p['size']:>5}  {', '.join(p['top_words'][:5])}")
+    log.info(f"Final: KMeans k={k} on 384D | silhouette={final['silhouette']}  "
+             f"DB={final['davies_bouldin']} | stability={stab_mean:.3f} | "
+             f"sizes {sizes.min():,}-{sizes.max():,} | {summary['minutes_total']} min")
+    for p in profiles:
+        log.info(f"  #{p['cluster_id']:<3} {p['size']:>6,}  {', '.join(p['top_words'][:6])}")
     log.info(f"Saved: {project_path(out['cluster_csv'])}")
+
 
 # ----------------------------------------------------------------------
 # Step 7: label
@@ -302,7 +303,7 @@ def cmd_apply(args, cfg):
     cat_info = []
     for i, name in enumerate(order):
         sub = df[df["category"] == name]
-        core = sub[~sub["was_noise"]]
+        core = sub[sub["margin"] >= sub["margin"].median()]      # clearly inside a cluster
         cat_info.append({
             "category_id": i, "name": name, "description": desc.get(name, ""),
             "size": int(counts[name]), "pct": round(100 * counts[name] / len(df), 2),
@@ -347,12 +348,11 @@ def cmd_apply(args, cfg):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Step 6: clustering")
+    parser = argparse.ArgumentParser(description="Step 6: clustering on 384D embeddings")
     sub = parser.add_subparsers(dest="command", required=True)
     p = sub.add_parser("cluster", help="compare KMeans / HDBSCAN and save final clusters")
     p.add_argument("--limit", type=int, default=None, help="use only the first N articles (test)")
-    p.add_argument("--method", choices=["hdbscan", "kmeans"], default=None,
-                   help="override config.json final.method")
+    p.add_argument("--k", type=int, default=None, help="force the final number of clusters")
     p = sub.add_parser("label", help="Step 7: LLM names clusters + drafts categories")
     p.add_argument("--relabel", action="store_true", help="ignore saved cluster labels, ask again")
     sub.add_parser("apply", help="Step 7: apply the reviewed category_mapping.json")

@@ -1,0 +1,242 @@
+[
+  {
+    "cluster_id": 0,
+    "size": 6761,
+    "label": "Tech Deals",
+    "description": "Articles about the best tech gadgets and deals available for purchase, including reviews and updates on various devices.",
+    "top_words": [
+      "offers",
+      "available",
+      "priced",
+      "apple",
+      "design",
+      "battery",
+      "pro",
+      "it's"
+    ]
+  },
+  {
+    "cluster_id": 1,
+    "size": 5476,
+    "label": "Entertainment News",
+    "description": "Articles about the latest developments and trends in film, television, gaming, and music, including reviews, adaptations, and industry insights.",
+    "top_words": [
+      "film",
+      "game",
+      "series",
+      "best",
+      "known",
+      "life",
+      "work",
+      "offers"
+    ]
+  },
+  {
+    "cluster_id": 2,
+    "size": 5333,
+    "label": "Energy Price Crisis",
+    "description": "Articles about the rising energy costs and their impact on households, along with government plans and responses to the cost-of-living crisis.",
+    "top_words": [
+      "government",
+      "million",
+      "increase",
+      "costs",
+      "energy",
+      "plans",
+      "prices",
+      "expected"
+    ]
+  },
+  {
+    "cluster_id": 3,
+    "size": 4258,
+    "label": "Medical Research",
+    "description": "Articles about scientific studies and breakthroughs in health and disease prevention, including COVID-19, aging, and vaccine research.",
+    "top_words": [
+      "study",
+      "published",
+      "health",
+      "researchers",
+      "university",
+      "risk",
+      "research",
+      "led"
+    ]
+  },
+  {
+    "cluster_id": 4,
+    "size": 4061,
+    "label": "Space Discoveries",
+    "description": "Articles about new findings and research in space and earth sciences, including discoveries about planets, asteroids, and the history of the Earth.",
+    "top_words": [
+      "published",
+      "study",
+      "university",
+      "scientists",
+      "researchers",
+      "discovered",
+      "led",
+      "research"
+    ]
+  },
+  {
+    "cluster_id": 5,
+    "size": 3982,
+    "label": "Nvidia CEO Crisis",
+    "description": "Articles about Nvidia's CEO Jensen Huang and the company's struggles with the US-China trade tensions and market volatility.",
+    "top_words": [
+      "ceo",
+      "billion",
+      "company",
+      "nvidia",
+      "market",
+      "million",
+      "jensen",
+      "huang"
+    ]
+  },
+  {
+    "cluster_id": 6,
+    "size": 3716,
+    "label": "Trump Deportation Case",
+    "description": "These articles are about the legal battle surrounding Kilmar Abrego Garcia, a man wrongly deported and facing prosecution under the Trump administration.",
+    "top_words": [
+      "court",
+      "trump",
+      "case",
+      "president",
+      "police",
+      "charges",
+      "arrested",
+      "accused"
+    ]
+  },
+  {
+    "cluster_id": 7,
+    "size": 3495,
+    "label": "Middle East Violence",
+    "description": "News articles reporting on deadly attacks, airstrikes, and incidents of violence in the Middle East, resulting in numerous casualties and injuries.",
+    "top_words": [
+      "killed",
+      "died",
+      "police",
+      "injured",
+      "attack",
+      "incident",
+      "death",
+      "year-old"
+    ]
+  },
+  {
+    "cluster_id": 8,
+    "size": 3386,
+    "label": "US-Iran Conflict",
+    "description": "Articles about the escalating tensions and potential war between the United States and Iran, with a focus on President Trump's statements and actions.",
+    "top_words": [
+      "president",
+      "trump",
+      "iran",
+      "war",
+      "military",
+      "donald",
+      "oil",
+      "trump's"
+    ]
+  },
+  {
+    "cluster_id": 9,
+    "size": 3287,
+    "label": "Social Media Regulation",
+    "description": "News articles about government efforts to regulate social media companies and protect user safety, particularly for children and teens.",
+    "top_words": [
+      "users",
+      "data",
+      "media",
+      "content",
+      "online",
+      "social",
+      "use",
+      "company"
+    ]
+  },
+  {
+    "cluster_id": 10,
+    "size": 3100,
+    "label": "International Sports",
+    "description": "These articles are about recent international sports competitions, matches, and tournaments across various disciplines, including cricket, football, tennis, and rugby.",
+    "top_words": [
+      "world",
+      "won",
+      "win",
+      "match",
+      "team",
+      "cup",
+      "league",
+      "players"
+    ]
+  },
+  {
+    "cluster_id": 11,
+    "size": 3074,
+    "label": "AI Safety Concerns",
+    "description": "News articles about the potential risks and challenges of artificial intelligence development and the efforts of tech companies to address them.",
+    "top_words": [
+      "openai",
+      "data",
+      "company",
+      "models",
+      "use",
+      "users",
+      "concerns",
+      "google"
+    ]
+  },
+  {
+    "cluster_id": 12,
+    "size": 2913,
+    "label": "US Midterm Elections",
+    "description": "These articles discuss the US midterm elections, including candidate endorsements, election results, and the impact of Trump's policies on the Republican party's performance.",
+    "top_words": [
+      "election",
+      "trump",
+      "president",
+      "republican",
+      "democrats",
+      "house",
+      "senate",
+      "democratic"
+    ]
+  },
+  {
+    "cluster_id": 13,
+    "size": 2899,
+    "label": "Pakistan Politics",
+    "description": "News articles about the government, politics, and national security of Pakistan, including updates on the country's relations with other nations and its internal affairs.",
+    "top_words": [
+      "pakistan",
+      "minister",
+      "government",
+      "pakistan's",
+      "prime",
+      "pakistani",
+      "chief",
+      "national"
+    ]
+  },
+  {
+    "cluster_id": 14,
+    "size": 2338,
+    "label": "UAE News",
+    "description": "Articles about current events, developments, and announcements in the United Arab Emirates, including business, travel, and cultural news.",
+    "top_words": [
+      "uae",
+      "dubai",
+      "abu",
+      "dhabi",
+      "million",
+      "uae's",
+      "sheikh",
+      "dubai's"
+    ]
+  }
+]

@@ -1,754 +1,254 @@
 [
   {
     "cluster_id": 0,
-    "size": 3550,
-    "label": "Health Research",
-    "description": "These articles discuss recent studies and findings on various aspects of human health, including disease risk, longevity, and the connections between lifestyle, gut health, and brain function.",
+    "size": 6761,
+    "label": "Gadget Reviews & Deals",
+    "description": "Consumer devices, reviews, prices and shopping deals.",
     "top_words": [
-      "study",
-      "published",
-      "researchers",
-      "university",
-      "health",
-      "research",
-      "led",
-      "scientists"
-    ]
+      "offers",
+      "available",
+      "priced",
+      "apple",
+      "design",
+      "battery",
+      "pro",
+      "it's"
+    ],
+    "llm_label": "Tech Deals",
+    "edited_by_hand": true
   },
   {
     "cluster_id": 1,
-    "size": 3251,
-    "label": "Pakistan News",
-    "description": "Articles about current events, politics, and government in Pakistan, including updates on national security, court decisions, and statements from high-ranking officials.",
+    "size": 5476,
+    "label": "Entertainment News",
+    "description": "Articles about the latest developments and trends in film, television, gaming, and music, including reviews, adaptations, and industry insights.",
+    "top_words": [
+      "film",
+      "game",
+      "series",
+      "best",
+      "known",
+      "life",
+      "work",
+      "offers"
+    ]
+  },
+  {
+    "cluster_id": 2,
+    "size": 5333,
+    "label": "Cost of Living & Energy Prices",
+    "description": "Rising living costs, energy prices and government spending, mostly in the UK.",
+    "top_words": [
+      "government",
+      "million",
+      "increase",
+      "costs",
+      "energy",
+      "plans",
+      "prices",
+      "expected"
+    ],
+    "llm_label": "Energy Price Crisis",
+    "edited_by_hand": true
+  },
+  {
+    "cluster_id": 3,
+    "size": 4258,
+    "label": "Medical Research",
+    "description": "Articles about scientific studies and breakthroughs in health and disease prevention, including COVID-19, aging, and vaccine research.",
+    "top_words": [
+      "study",
+      "published",
+      "health",
+      "researchers",
+      "university",
+      "risk",
+      "research",
+      "led"
+    ]
+  },
+  {
+    "cluster_id": 4,
+    "size": 4061,
+    "label": "Science Discoveries",
+    "description": "New findings in astronomy, earth science, physics and biology.",
+    "top_words": [
+      "published",
+      "study",
+      "university",
+      "scientists",
+      "researchers",
+      "discovered",
+      "led",
+      "research"
+    ],
+    "llm_label": "Space Discoveries",
+    "edited_by_hand": true
+  },
+  {
+    "cluster_id": 5,
+    "size": 3982,
+    "label": "Big Tech Business & Markets",
+    "description": "Nvidia, tech company leadership, stock markets and the AI investment boom.",
+    "top_words": [
+      "ceo",
+      "billion",
+      "company",
+      "nvidia",
+      "market",
+      "million",
+      "jensen",
+      "huang"
+    ],
+    "llm_label": "Nvidia CEO Crisis",
+    "edited_by_hand": true
+  },
+  {
+    "cluster_id": 6,
+    "size": 3716,
+    "label": "US Courts & Trump Administration",
+    "description": "Court cases, prosecutions and deportation disputes involving the Trump administration.",
+    "top_words": [
+      "court",
+      "trump",
+      "case",
+      "president",
+      "police",
+      "charges",
+      "arrested",
+      "accused"
+    ],
+    "llm_label": "Trump Deportation Case",
+    "edited_by_hand": true
+  },
+  {
+    "cluster_id": 7,
+    "size": 3495,
+    "label": "Attacks, Crime & Incidents",
+    "description": "Deadly attacks, killings, accidents and police incidents in many countries.",
+    "top_words": [
+      "killed",
+      "died",
+      "police",
+      "injured",
+      "attack",
+      "incident",
+      "death",
+      "year-old"
+    ],
+    "llm_label": "Middle East Violence",
+    "edited_by_hand": true
+  },
+  {
+    "cluster_id": 8,
+    "size": 3386,
+    "label": "US-Iran Conflict",
+    "description": "Articles about the escalating tensions and potential war between the United States and Iran, with a focus on President Trump's statements and actions.",
+    "top_words": [
+      "president",
+      "trump",
+      "iran",
+      "war",
+      "military",
+      "donald",
+      "oil",
+      "trump's"
+    ]
+  },
+  {
+    "cluster_id": 9,
+    "size": 3287,
+    "label": "Social Media Regulation",
+    "description": "News articles about government efforts to regulate social media companies and protect user safety, particularly for children and teens.",
+    "top_words": [
+      "users",
+      "data",
+      "media",
+      "content",
+      "online",
+      "social",
+      "use",
+      "company"
+    ]
+  },
+  {
+    "cluster_id": 10,
+    "size": 3100,
+    "label": "International Sports",
+    "description": "These articles are about recent international sports competitions, matches, and tournaments across various disciplines, including cricket, football, tennis, and rugby.",
+    "top_words": [
+      "world",
+      "won",
+      "win",
+      "match",
+      "team",
+      "cup",
+      "league",
+      "players"
+    ]
+  },
+  {
+    "cluster_id": 11,
+    "size": 3074,
+    "label": "AI Safety Concerns",
+    "description": "News articles about the potential risks and challenges of artificial intelligence development and the efforts of tech companies to address them.",
+    "top_words": [
+      "openai",
+      "data",
+      "company",
+      "models",
+      "use",
+      "users",
+      "concerns",
+      "google"
+    ]
+  },
+  {
+    "cluster_id": 12,
+    "size": 2913,
+    "label": "US Midterm Elections",
+    "description": "These articles discuss the US midterm elections, including candidate endorsements, election results, and the impact of Trump's policies on the Republican party's performance.",
+    "top_words": [
+      "election",
+      "trump",
+      "president",
+      "republican",
+      "democrats",
+      "house",
+      "senate",
+      "democratic"
+    ]
+  },
+  {
+    "cluster_id": 13,
+    "size": 2899,
+    "label": "Pakistan Politics",
+    "description": "News articles about the government, politics, and national security of Pakistan, including updates on the country's relations with other nations and its internal affairs.",
     "top_words": [
       "pakistan",
       "minister",
       "government",
       "pakistan's",
       "prime",
-      "court",
+      "pakistani",
       "chief",
-      "security"
+      "national"
     ]
   },
   {
-    "cluster_id": 2,
-    "size": 3141,
-    "label": "Government Economic Plans",
-    "description": "These articles discuss government policies and economic strategies related to inflation, taxation, and financial management in various countries, including Australia and the UK.",
-    "top_words": [
-      "government",
-      "minister",
-      "inflation",
-      "rate",
-      "plans",
-      "prime",
-      "increase",
-      "expected"
-    ]
-  },
-  {
-    "cluster_id": 3,
-    "size": 2951,
-    "label": "AI Tech News",
-    "description": "Articles about the latest developments and concerns in the field of artificial intelligence, including company innovations and ethics issues.",
-    "top_words": [
-      "openai",
-      "users",
-      "concerns",
-      "company",
-      "use",
-      "models",
-      "google",
-      "companies"
-    ]
-  },
-  {
-    "cluster_id": 4,
-    "size": 2800,
-    "label": "GOP Ethics Scandals",
-    "description": "These articles are about Republican politicians facing allegations of misconduct, including domestic abuse and ethics violations, and the subsequent investigations and repercussions.",
-    "top_words": [
-      "trump",
-      "president",
-      "election",
-      "trump's",
-      "house",
-      "republican",
-      "democrats",
-      "senate"
-    ]
-  },
-  {
-    "cluster_id": 5,
-    "size": 2536,
-    "label": "Fatal Incidents",
-    "description": "News articles reporting on various incidents involving deaths, murders, and fatal accidents around the world.",
-    "top_words": [
-      "police",
-      "year-old",
-      "died",
-      "killed",
-      "death",
-      "incident",
-      "court",
-      "man"
-    ]
-  },
-  {
-    "cluster_id": 6,
-    "size": 2230,
-    "label": "UAE Development News",
-    "description": "Articles about the United Arab Emirates' economic, social, and tourism development, including initiatives and events in Dubai and Abu Dhabi.",
+    "cluster_id": 14,
+    "size": 2338,
+    "label": "UAE News",
+    "description": "Articles about current events, developments, and announcements in the United Arab Emirates, including business, travel, and cultural news.",
     "top_words": [
       "uae",
       "dubai",
       "abu",
       "dhabi",
       "million",
-      "global",
       "uae's",
-      "sheikh"
-    ]
-  },
-  {
-    "cluster_id": 7,
-    "size": 2151,
-    "label": "Iran Gulf Conflict",
-    "description": "News articles about the escalating military conflict between Iran and the US, as well as its allies, in the Persian Gulf region.",
-    "top_words": [
-      "iran",
-      "war",
-      "iran's",
-      "trump",
-      "military",
-      "president",
-      "oil",
-      "strait"
-    ]
-  },
-  {
-    "cluster_id": 8,
-    "size": 2115,
-    "label": "Product Recommendations",
-    "description": "Articles about experts recommending various products to improve daily life, including home organization, relaxation, and lifestyle items.",
-    "top_words": [
-      "best",
-      "offers",
-      "experts",
-      "products",
-      "recommend",
-      "various",
-      "deals",
-      "skin"
-    ]
-  },
-  {
-    "cluster_id": 9,
-    "size": 2004,
-    "label": "Football News",
-    "description": "These articles are about various aspects of football, including World Cup updates, league news, player profiles, and women's football developments.",
-    "top_words": [
-      "world",
-      "league",
-      "players",
-      "won",
-      "win",
-      "football",
-      "cup",
-      "manchester"
-    ]
-  },
-  {
-    "cluster_id": 10,
-    "size": 2003,
-    "label": "New Species Discoveries",
-    "description": "These articles report on recent findings and research about newly discovered or rare animal species and their habitats around the world.",
-    "top_words": [
-      "study",
-      "published",
-      "species",
-      "discovered",
-      "researchers",
-      "scientists",
-      "led",
-      "university"
-    ]
-  },
-  {
-    "cluster_id": 11,
-    "size": 1963,
-    "label": "Climate Change",
-    "description": "Articles about global efforts to address and adapt to climate change, including government policies, financial initiatives, and environmental impacts.",
-    "top_words": [
-      "climate",
-      "energy",
-      "global",
-      "change",
-      "expected",
-      "power",
-      "gas",
-      "government"
-    ]
-  },
-  {
-    "cluster_id": 12,
-    "size": 1897,
-    "label": "Netflix Streaming News",
-    "description": "These articles discuss Netflix's latest developments and expansions in the streaming and content creation industry.",
-    "top_words": [
-      "film",
-      "streaming",
-      "content",
-      "service",
-      "series",
-      "netflix",
-      "disney",
-      "available"
-    ]
-  },
-  {
-    "cluster_id": 13,
-    "size": 1715,
-    "label": "Video Game News",
-    "description": "These articles cover the latest developments, releases, and preservation efforts in the video game industry.",
-    "top_words": [
-      "game",
-      "games",
-      "nintendo",
-      "switch",
-      "xbox",
-      "players",
-      "release",
-      "available"
-    ]
-  },
-  {
-    "cluster_id": 14,
-    "size": 1499,
-    "label": "Smartphone News",
-    "description": "Articles about the latest smartphones, their features, and user guides.",
-    "top_words": [
-      "apple",
-      "iphone",
-      "camera",
-      "phone",
-      "apple's",
-      "pro",
-      "offers",
-      "screen"
-    ]
-  },
-  {
-    "cluster_id": 15,
-    "size": 1282,
-    "label": "Laptop Reviews",
-    "description": "These articles are about reviews and announcements of new laptops and PCs from various manufacturers, focusing on their performance, design, and features.",
-    "top_words": [
-      "gaming",
-      "inch",
-      "offers",
-      "performance",
-      "apple",
-      "pro",
-      "it's",
-      "laptop"
-    ]
-  },
-  {
-    "cluster_id": 16,
-    "size": 1197,
-    "label": "Social Media Regulation",
-    "description": "These articles discuss the impact and regulation of social media platforms, including their algorithms, content policies, and government oversight.",
-    "top_words": [
-      "users",
-      "social",
-      "media",
-      "content",
-      "online",
-      "meta",
-      "platforms",
-      "tiktok"
-    ]
-  },
-  {
-    "cluster_id": 17,
-    "size": 1138,
-    "label": "Electric Vehicle News",
-    "description": "Articles about the development, production, and innovation of electric and flying vehicles, including cars, taxis, and scooters, from various companies and industries.",
-    "top_words": [
-      "electric",
-      "vehicles",
-      "tesla",
-      "vehicle",
-      "company",
-      "plans",
-      "million",
-      "ceo"
-    ]
-  },
-  {
-    "cluster_id": 18,
-    "size": 1021,
-    "label": "Nvidia CEO Scandal",
-    "description": "Articles about Jensen Huang's resignation as Nvidia CEO amid allegations of an affair with a suspected Chinese spy and the company's subsequent leadership shakeup.",
-    "top_words": [
-      "ceo",
-      "nvidia",
-      "jensen",
-      "huang",
-      "nvidia's",
-      "chinese",
-      "huang's",
-      "president"
-    ]
-  },
-  {
-    "cluster_id": 19,
-    "size": 1017,
-    "label": "Arts and Music",
-    "description": "These articles explore the intersection of music, theater, and art, featuring profiles of artists and reviews of various performances and productions.",
-    "top_words": [
-      "music",
-      "album",
-      "known",
-      "explores",
-      "art",
-      "life",
-      "featuring",
-      "work"
-    ]
-  },
-  {
-    "cluster_id": 20,
-    "size": 827,
-    "label": "Space Debris Crash",
-    "description": "News articles about rockets and space junk crashing into the Moon, highlighting concerns about deep space pollution and the need for cleanup efforts.",
-    "top_words": [
-      "space",
-      "mission",
-      "moon",
-      "earth",
-      "nasa",
-      "launch",
-      "spacex",
-      "nasa's"
-    ]
-  },
-  {
-    "cluster_id": 21,
-    "size": 799,
-    "label": "Audio Technology",
-    "description": "These articles discuss the latest developments and innovations in audio technology, including wireless headphones, sound quality, and audio equipment.",
-    "top_words": [
-      "sound",
-      "audio",
-      "noise",
-      "earbuds",
-      "offer",
-      "priced",
-      "quality",
-      "wireless"
-    ]
-  },
-  {
-    "cluster_id": 22,
-    "size": 777,
-    "label": "Ukraine Russia Conflict",
-    "description": "Articles about the ongoing war between Ukraine and Russia, including international responses and diplomatic efforts.",
-    "top_words": [
-      "ukraine",
-      "russia",
-      "russian",
-      "president",
-      "ukrainian",
-      "russia's",
-      "military",
-      "war"
-    ]
-  },
-  {
-    "cluster_id": 23,
-    "size": 765,
-    "label": "Spain Protests",
-    "description": "Articles about widespread protests and demonstrations in Spain over various issues, including housing costs and government policies.",
-    "top_words": [
-      "president",
-      "minister",
-      "election",
-      "government",
-      "protests",
-      "prime",
-      "party",
-      "political"
-    ]
-  },
-  {
-    "cluster_id": 24,
-    "size": 730,
-    "label": "Space Discoveries",
-    "description": "Recent findings and research in space exploration, including new discoveries from the James Webb telescope and studies on stars, planets, and the search for alien life.",
-    "top_words": [
-      "space",
-      "telescope",
-      "discovered",
-      "published",
-      "study",
-      "astronomers",
-      "star",
-      "nasa's"
-    ]
-  },
-  {
-    "cluster_id": 25,
-    "size": 725,
-    "label": "Vaccine News",
-    "description": "Articles about COVID-19 and measles vaccine development, distribution, and public perception.",
-    "top_words": [
-      "vaccine",
-      "cases",
-      "health",
-      "outbreak",
-      "measles",
-      "covid-",
-      "vaccines",
-      "deaths"
-    ]
-  },
-  {
-    "cluster_id": 26,
-    "size": 713,
-    "label": "Education Reforms",
-    "description": "News articles about changes and challenges in the education system, including funding, policy, and accessibility issues.",
-    "top_words": [
-      "university",
-      "education",
-      "students",
-      "government",
-      "young",
-      "million",
-      "support",
-      "school"
-    ]
-  },
-  {
-    "cluster_id": 27,
-    "size": 712,
-    "label": "AI Tech Stocks",
-    "description": "These articles discuss the performance and market trends of technology companies, particularly those involved in artificial intelligence, and their impact on the stock market.",
-    "top_words": [
-      "billion",
-      "company",
-      "ipo",
-      "anthropic",
-      "ceo",
-      "trillion",
-      "openai",
-      "market"
-    ]
-  },
-  {
-    "cluster_id": 28,
-    "size": 705,
-    "label": "Smart Home Devices",
-    "description": "These articles discuss various smart home gadgets and devices, including lighting systems, security cameras, and other innovative products that can enhance and automate home living.",
-    "top_words": [
-      "smart",
-      "home",
-      "offers",
-      "devices",
-      "amazon",
-      "users",
-      "amazon's",
-      "priced"
-    ]
-  },
-  {
-    "cluster_id": 29,
-    "size": 688,
-    "label": "Trump's Crypto Ventures",
-    "description": "News about Donald Trump's business dealings and investments in cryptocurrency and social media platforms.",
-    "top_words": [
-      "trump",
-      "million",
-      "elon",
-      "president",
-      "musk",
-      "billion",
-      "trump's",
-      "crypto"
-    ]
-  },
-  {
-    "cluster_id": 30,
-    "size": 676,
-    "label": "Israel Gaza Conflict",
-    "description": "These articles report on the ongoing conflict between Israel and Hamas in Gaza, including military actions, ceasefire agreements, and political developments.",
-    "top_words": [
-      "israeli",
-      "israel",
-      "gaza",
-      "israel's",
-      "benjamin",
-      "netanyahu",
-      "hamas",
-      "minister"
-    ]
-  },
-  {
-    "cluster_id": 31,
-    "size": 642,
-    "label": "Stock Market News",
-    "description": "Articles about stock market trends, company earnings, and investor concerns in the tech and finance sectors.",
-    "top_words": [
-      "stocks",
-      "stock",
-      "market",
-      "shares",
-      "tech",
-      "company",
-      "billion",
-      "earnings"
-    ]
-  },
-  {
-    "cluster_id": 32,
-    "size": 629,
-    "label": "NHS Maternity Care",
-    "description": "Articles about issues and changes in healthcare services, particularly maternity care, within the UK's National Health Service (NHS).",
-    "top_words": [
-      "health",
-      "care",
-      "government",
-      "million",
-      "nhs",
-      "women",
-      "services",
-      "hospital"
-    ]
-  },
-  {
-    "cluster_id": 33,
-    "size": 623,
-    "label": "England vs Australia",
-    "description": "News articles about various cricket and rugby matches between England and Australia, including test matches, championships, and tournaments.",
-    "top_words": [
-      "australia",
-      "cricket",
-      "match",
-      "team",
-      "nations",
-      "england",
-      "south",
-      "africa"
-    ]
-  },
-  {
-    "cluster_id": 34,
-    "size": 622,
-    "label": "US China Tensions",
-    "description": "News articles about the escalating tensions and military drills between the US, China, and other regional powers, including North Korea and Taiwan.",
-    "top_words": [
-      "china",
-      "president",
-      "trump",
-      "chinese",
-      "jinping",
-      "meeting",
-      "north",
-      "korea"
-    ]
-  },
-  {
-    "cluster_id": 35,
-    "size": 614,
-    "label": "Trump Trade Tariffs",
-    "description": "News articles about President Trump's trade policies and tariff negotiations with various countries, including China, the EU, and the UK.",
-    "top_words": [
-      "tariffs",
-      "trump",
-      "president",
-      "trade",
-      "trump's",
-      "tariff",
-      "china",
-      "donald"
-    ]
-  },
-  {
-    "cluster_id": 36,
-    "size": 596,
-    "label": "Quantum Physics Breakthroughs",
-    "description": "These articles report on recent discoveries and advancements in the field of quantum physics, including new experiments, simulations, and findings by researchers and scientists.",
-    "top_words": [
-      "published",
-      "quantum",
-      "researchers",
-      "university",
-      "team",
-      "scientists",
-      "led",
-      "developed"
-    ]
-  },
-  {
-    "cluster_id": 37,
-    "size": 592,
-    "label": "F1 Title Race",
-    "description": "News articles about the Formula 1 World Championship, particularly the title fight and recent races in Abu Dhabi and Qatar.",
-    "top_words": [
-      "won",
-      "grand",
-      "prix",
-      "world",
-      "title",
-      "formula",
-      "champion",
-      "fight"
-    ]
-  },
-  {
-    "cluster_id": 38,
-    "size": 574,
-    "label": "Smartwatch News",
-    "description": "Articles about the latest smartwatch models, features, and technologies from various manufacturers, including Apple and Garmin.",
-    "top_words": [
-      "watch",
-      "apple",
-      "offers",
-      "battery",
-      "tracking",
-      "users",
-      "health",
-      "life"
-    ]
-  },
-  {
-    "cluster_id": 39,
-    "size": 556,
-    "label": "ICE Detentions",
-    "description": "News articles about US Immigration and Customs Enforcement detaining individuals, including those with notable cases and protests against the agency's actions.",
-    "top_words": [
-      "trump",
-      "administration",
-      "ice",
-      "deported",
-      "immigration",
-      "deportation",
-      "salvador",
-      "federal"
-    ]
-  },
-  {
-    "cluster_id": 40,
-    "size": 539,
-    "label": "Mental Health Productivity",
-    "description": "Articles about maintaining well-being, happiness, and productivity in personal and professional life, based on research and expert advice.",
-    "top_words": [
-      "work",
-      "study",
-      "health",
-      "women",
-      "research",
-      "social",
-      "mental",
-      "employees"
-    ]
-  },
-  {
-    "cluster_id": 41,
-    "size": 491,
-    "label": "India Pakistan Cricket",
-    "description": "These articles are about recent cricket matches, tournaments, and news involving India and Pakistan, including the Asia Cup and World Cup.",
-    "top_words": [
-      "cricket",
-      "pakistan",
-      "india",
-      "scored",
-      "match",
-      "cup",
-      "runs",
-      "team"
-    ]
-  },
-  {
-    "cluster_id": 42,
-    "size": 491,
-    "label": "Cyber Security Breaches",
-    "description": "News articles about recent cyber attacks and data breaches affecting various organizations and government services worldwide.",
-    "top_words": [
-      "data",
-      "security",
-      "systems",
-      "affected",
-      "services",
-      "hackers",
-      "microsoft",
-      "outage"
-    ]
-  },
-  {
-    "cluster_id": 43,
-    "size": 405,
-    "label": "Antarctic Climate Research",
-    "description": "These articles discuss recent scientific discoveries and studies related to the Earth's climate, ice sheets, and geological formations, particularly in Antarctica and the Arctic regions.",
-    "top_words": [
-      "study",
-      "published",
-      "ice",
-      "scientists",
-      "led",
-      "university",
-      "earth",
-      "earth's"
-    ]
-  },
-  {
-    "cluster_id": 44,
-    "size": 403,
-    "label": "Bollywood Celebrity News",
-    "description": "These articles are about the personal and professional lives of Indian and Pakistani film actors and celebrities.",
-    "top_words": [
-      "film",
-      "november",
-      "india",
-      "indian",
-      "actor",
-      "bollywood",
-      "pakistani",
-      "miss"
-    ]
-  },
-  {
-    "cluster_id": 45,
-    "size": 369,
-    "label": "AI Data Centers",
-    "description": "Articles about the growth and impact of artificial intelligence data centers on environment, economy, and employment.",
-    "top_words": [
-      "data",
-      "centers",
-      "energy",
-      "center",
-      "power",
-      "concerns",
-      "centre",
-      "environmental"
-    ]
-  },
-  {
-    "cluster_id": 46,
-    "size": 355,
-    "label": "Royal Family News",
-    "description": "Articles about the personal lives and public activities of the British royal family, including Prince Harry, Meghan Markle, and other prominent members.",
-    "top_words": [
-      "prince",
-      "royal",
-      "princess",
-      "william",
-      "kate",
-      "charles",
-      "king",
-      "harry"
+      "sheikh",
+      "dubai's"
     ]
   }
 ]

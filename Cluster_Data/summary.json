@@ -1,979 +1,436 @@
 {
   "clustering": {
-    "created_at": "2026-12-01T05:22:50+00:00",
-    "started_at": "2026-12-01T05:17:20+00:00",
-    "minutes_total": 5.5,
-    "input": "Processed_Data/umap_10d.npy (UMAP 10D of MiniLM embeddings)",
+    "created_at": "2026-12-02T14:53:05+00:00",
+    "started_at": "2026-12-02T14:27:41+00:00",
+    "minutes_total": 25.4,
+    "input": "Processed_Data/embeddings.npy (MiniLM, 384 dimensions, normalized)",
+    "dimension_reduction": "none - clustering runs on the full 384D embeddings; UMAP 2D is used only for the chart",
     "articles": 58079,
     "algorithms_compared": {
-      "centroid_based": "KMeans, k = 8, 12, 16, 20, 25, 30, 40, 50",
-      "density_based": "HDBSCAN, min_cluster_size = 150, 300, 600, min_samples = 10"
+      "centroid_based": "KMeans on all articles, k = 8, 10, 11, 12, 15, 18, 20, 25, 30",
+      "density_based": "HDBSCAN on a random sample of 10,000 articles (too slow on all 58k in 384D)"
     },
-    "candidates": [
+    "kmeans_candidates": [
       {
         "method": "kmeans",
-        "k_or_min_size": 8,
+        "k": 8,
         "n_clusters": 8,
-        "noise_points": 0,
         "noise_pct": 0.0,
-        "silhouette": 0.3761,
-        "davies_bouldin": 0.995,
-        "calinski_harabasz": 29344.8,
-        "silhouette_all_points": 0.3761,
-        "seconds": 7.6
+        "silhouette": 0.0465,
+        "davies_bouldin": 4.7905,
+        "calinski_harabasz": 847.2,
+        "min_size": 3646,
+        "max_size": 12013,
+        "seconds": 41.8
       },
       {
         "method": "kmeans",
-        "k_or_min_size": 12,
+        "k": 10,
+        "n_clusters": 10,
+        "noise_pct": 0.0,
+        "silhouette": 0.0455,
+        "davies_bouldin": 4.5593,
+        "calinski_harabasz": 764.0,
+        "min_size": 3472,
+        "max_size": 11407,
+        "seconds": 42.4
+      },
+      {
+        "method": "kmeans",
+        "k": 11,
+        "n_clusters": 11,
+        "noise_pct": 0.0,
+        "silhouette": 0.0498,
+        "davies_bouldin": 4.6279,
+        "calinski_harabasz": 729.2,
+        "min_size": 3429,
+        "max_size": 8563,
+        "seconds": 46.3
+      },
+      {
+        "method": "kmeans",
+        "k": 12,
         "n_clusters": 12,
-        "noise_points": 0,
         "noise_pct": 0.0,
-        "silhouette": 0.4151,
-        "davies_bouldin": 0.9148,
-        "calinski_harabasz": 30835.2,
-        "silhouette_all_points": 0.4151,
-        "seconds": 8.1
+        "silhouette": 0.0519,
+        "davies_bouldin": 4.5598,
+        "calinski_harabasz": 697.1,
+        "min_size": 3256,
+        "max_size": 6259,
+        "seconds": 48.0
       },
       {
         "method": "kmeans",
-        "k_or_min_size": 16,
-        "n_clusters": 16,
-        "noise_points": 0,
+        "k": 15,
+        "n_clusters": 15,
         "noise_pct": 0.0,
-        "silhouette": 0.4411,
-        "davies_bouldin": 0.8382,
-        "calinski_harabasz": 33907.1,
-        "silhouette_all_points": 0.4411,
-        "seconds": 7.5
+        "silhouette": 0.0555,
+        "davies_bouldin": 4.4202,
+        "calinski_harabasz": 621.4,
+        "min_size": 2338,
+        "max_size": 6761,
+        "seconds": 69.3
       },
       {
         "method": "kmeans",
-        "k_or_min_size": 20,
+        "k": 18,
+        "n_clusters": 18,
+        "noise_pct": 0.0,
+        "silhouette": 0.0494,
+        "davies_bouldin": 4.323,
+        "calinski_harabasz": 563.5,
+        "min_size": 747,
+        "max_size": 4464,
+        "seconds": 76.1
+      },
+      {
+        "method": "kmeans",
+        "k": 20,
         "n_clusters": 20,
-        "noise_points": 0,
         "noise_pct": 0.0,
-        "silhouette": 0.4446,
-        "davies_bouldin": 0.8183,
-        "calinski_harabasz": 35317.2,
-        "silhouette_all_points": 0.4446,
-        "seconds": 7.5
+        "silhouette": 0.05,
+        "davies_bouldin": 4.297,
+        "calinski_harabasz": 532.5,
+        "min_size": 744,
+        "max_size": 4944,
+        "seconds": 104.7
       },
       {
         "method": "kmeans",
-        "k_or_min_size": 25,
+        "k": 25,
         "n_clusters": 25,
-        "noise_points": 0,
         "noise_pct": 0.0,
-        "silhouette": 0.4528,
-        "davies_bouldin": 0.8359,
-        "calinski_harabasz": 35681.6,
-        "silhouette_all_points": 0.4528,
-        "seconds": 8.3
+        "silhouette": 0.0497,
+        "davies_bouldin": 4.131,
+        "calinski_harabasz": 463.6,
+        "min_size": 733,
+        "max_size": 3630,
+        "seconds": 180.4
       },
       {
         "method": "kmeans",
-        "k_or_min_size": 30,
+        "k": 30,
         "n_clusters": 30,
-        "noise_points": 0,
         "noise_pct": 0.0,
-        "silhouette": 0.4302,
-        "davies_bouldin": 0.8771,
-        "calinski_harabasz": 35818.0,
-        "silhouette_all_points": 0.4302,
-        "seconds": 8.3
-      },
-      {
-        "method": "kmeans",
-        "k_or_min_size": 40,
-        "n_clusters": 40,
-        "noise_points": 0,
-        "noise_pct": 0.0,
-        "silhouette": 0.4337,
-        "davies_bouldin": 0.8788,
-        "calinski_harabasz": 34960.5,
-        "silhouette_all_points": 0.4337,
-        "seconds": 9.9
-      },
-      {
-        "method": "kmeans",
-        "k_or_min_size": 50,
-        "n_clusters": 50,
-        "noise_points": 0,
-        "noise_pct": 0.0,
-        "silhouette": 0.4345,
-        "davies_bouldin": 0.8812,
-        "calinski_harabasz": 35157.0,
-        "silhouette_all_points": 0.4345,
-        "seconds": 12.0
-      },
-      {
-        "method": "hdbscan",
-        "k_or_min_size": 150,
-        "n_clusters": 92,
-        "noise_points": 15996,
-        "noise_pct": 27.54,
-        "silhouette": 0.5384,
-        "davies_bouldin": 0.5946,
-        "calinski_harabasz": 35407.0,
-        "silhouette_all_points": 0.3788,
-        "seconds": 86.8
-      },
-      {
-        "method": "hdbscan",
-        "k_or_min_size": 300,
-        "n_clusters": 47,
-        "noise_points": 16018,
-        "noise_pct": 27.58,
-        "silhouette": 0.5324,
-        "davies_bouldin": 0.6151,
-        "calinski_harabasz": 37216.4,
-        "silhouette_all_points": 0.3743,
-        "seconds": 75.9
-      },
-      {
-        "method": "hdbscan",
-        "k_or_min_size": 600,
-        "n_clusters": 23,
-        "noise_points": 14046,
-        "noise_pct": 24.18,
-        "silhouette": 0.4719,
-        "davies_bouldin": 0.6527,
-        "calinski_harabasz": 24466.2,
-        "silhouette_all_points": 0.3676,
-        "seconds": 82.9
+        "silhouette": 0.0539,
+        "davies_bouldin": 4.0641,
+        "calinski_harabasz": 414.1,
+        "min_size": 721,
+        "max_size": 3458,
+        "seconds": 190.2
       }
     ],
-    "best_kmeans": {
-      "k": 25,
-      "silhouette": 0.4528,
-      "davies_bouldin": 0.8359
-    },
-    "final_method": {
-      "method": "hdbscan",
-      "min_cluster_size": 300
-    },
-    "why_final_method": "HDBSCAN finds topics of any shape and size without fixing k, and separates articles that fit no topic (noise) instead of forcing them into a cluster. On its core points it scores a higher silhouette than every KMeans run, and its clusters are more topic-pure. KMeans gets a higher silhouette only when HDBSCAN's noise is counted after reassignment, because noise points sit between topics.",
-    "noise_handling": "16,018 noise articles (27.6%) were not dropped and no 'Other' class was made. Each one got the cluster that most of its 15 nearest clustered neighbours belong to (k-nearest-neighbour vote). Column was_noise marks them and cluster_confidence holds the vote share, so they can be filtered later.",
-    "final_metrics_core_points": {
-      "n_clusters": 47,
-      "noise_points": 16018,
-      "noise_pct": 27.58,
-      "silhouette": 0.5324,
-      "davies_bouldin": 0.6151,
-      "calinski_harabasz": 37216.4
-    },
-    "final_metrics_all_points": {
-      "n_clusters": 47,
-      "noise_points": 0,
+    "hdbscan_candidates": [
+      {
+        "method": "hdbscan",
+        "sample_size": 10000,
+        "min_cluster_size": 50,
+        "min_samples": 5,
+        "n_clusters": 5,
+        "noise_pct": 51.45,
+        "silhouette": 0.024,
+        "davies_bouldin": 3.1672,
+        "calinski_harabasz": 30.3,
+        "seconds": 235.1
+      },
+      {
+        "method": "hdbscan",
+        "sample_size": 10000,
+        "min_cluster_size": 50,
+        "min_samples": 10,
+        "n_clusters": 3,
+        "noise_pct": 68.5,
+        "silhouette": 0.0381,
+        "davies_bouldin": 2.874,
+        "calinski_harabasz": 33.5,
+        "seconds": 237.8
+      }
+    ],
+    "final_method": "KMeans",
+    "final_k": 15,
+    "why_this_k": "highest silhouette among k <= 15 (the project wants at most 15 clusters)",
+    "why_kmeans": "In 384 dimensions every article is almost equally far from every other one, so density-based HDBSCAN finds very few dense regions: on the sample it marked 51-68% of the articles as noise and found only a handful of clusters. KMeans assigns every article to its nearest centre, works well with normalized embeddings (Euclidean = cosine ranking) and runs in seconds.",
+    "noise_handling": "KMeans has no noise label: every article is in a cluster. Articles that sit between two clusters have a small 'margin' column, so they can be filtered later.",
+    "final_metrics": {
+      "n_clusters": 15,
       "noise_pct": 0.0,
-      "silhouette": 0.3743,
-      "davies_bouldin": 0.9139,
-      "calinski_harabasz": 23576.1
+      "silhouette": 0.0555,
+      "davies_bouldin": 4.4202,
+      "calinski_harabasz": 621.4
+    },
+    "seed_stability_ari": {
+      "mean": 0.7842,
+      "per_seed": [
+        0.7841,
+        0.784,
+        0.7844
+      ]
+    },
+    "confidence": {
+      "mean_centroid_similarity": 0.4146,
+      "pct_low_margin_below_0.02": 13.2
     },
     "cluster_sizes": {
-      "n_clusters": 47,
-      "min": 355,
-      "max": 3550,
-      "median": 765
+      "n_clusters": 15,
+      "min": 2338,
+      "max": 6761,
+      "median": 3495
     },
+    "metric_note": "Silhouette in 384D is naturally small; it is used to compare k values with each other, not as an absolute quality score.",
     "clusters": [
       {
         "cluster_id": 0,
-        "size": 3550,
+        "size": 6761,
         "top_words": [
-          "study",
-          "published",
-          "researchers",
-          "university",
-          "health",
-          "research"
+          "offers",
+          "available",
+          "priced",
+          "apple",
+          "design",
+          "battery"
         ],
         "examples": [
-          "Four simple habits you should adopt now to live a longer life",
-          "Low testosterone linked to 18% higher risk of dying from cancer",
-          "Psychobiotics: How eating more fibre and fermented foods can reduce your stress"
+          "These Are the Best Tech Deals to Shop This Cyber Monday",
+          "Upgrade Your Apple Gear With These Great Cyber Monday Deals",
+          "Best Android phones for 2026, reviewed by a tech expert"
         ]
       },
       {
         "cluster_id": 1,
-        "size": 3251,
+        "size": 5476,
+        "top_words": [
+          "film",
+          "game",
+          "series",
+          "best",
+          "known",
+          "life"
+        ],
+        "examples": [
+          "Move Over, Oprah. Video Game Book Clubs Have Arrived",
+          "The Love Hypothesis and the rise of romance adaptations: how readers became part of the marketing machine",
+          "Summer Game Fest Live 2026: The biggest news, trailers, and announcements"
+        ]
+      },
+      {
+        "cluster_id": 2,
+        "size": 5333,
+        "top_words": [
+          "government",
+          "million",
+          "increase",
+          "costs",
+          "energy",
+          "plans"
+        ],
+        "examples": [
+          "Government intervention ‘a drop in the ocean’ ahead of energy price cap rise",
+          "UK households left thousands of pounds worse off due to cost-of-living crisis",
+          "There’s an energy shock coming – and no money to bail us out"
+        ]
+      },
+      {
+        "cluster_id": 3,
+        "size": 4258,
+        "top_words": [
+          "study",
+          "published",
+          "health",
+          "researchers",
+          "university",
+          "risk"
+        ],
+        "examples": [
+          "There's anti-aging hype. Then there's the science showing real promise",
+          "Un-Miracle Drugs Could Help Tame the Pandemic",
+          "Data Holds the Key in Slowing Age-Related Illnesses"
+        ]
+      },
+      {
+        "cluster_id": 4,
+        "size": 4061,
+        "top_words": [
+          "published",
+          "study",
+          "university",
+          "scientists",
+          "researchers",
+          "discovered"
+        ],
+        "examples": [
+          "NASA's Hubble and Webb discover ancient worlds that remember their past",
+          "Explaining dramatic planet-wide changes after world's last 'Snowball Earth' event",
+          "Earth’s rocks have a missing layer spanning up to a billion years. We finally know where it went"
+        ]
+      },
+      {
+        "cluster_id": 5,
+        "size": 3982,
+        "top_words": [
+          "ceo",
+          "billion",
+          "company",
+          "nvidia",
+          "market",
+          "million"
+        ],
+        "examples": [
+          "Great AI market shake-up: tech giants face a new reality",
+          "Nvidia CEO Jensen Huang’s future hangs in the balance as U.S. chip giant reels from China spy scandal",
+          "Fears over the AI boom haven't gone away"
+        ]
+      },
+      {
+        "cluster_id": 6,
+        "size": 3716,
+        "top_words": [
+          "court",
+          "trump",
+          "case",
+          "president",
+          "police",
+          "charges"
+        ],
+        "examples": [
+          "Unsealed court order suggests Trump officials pushed to prosecute Abrego Garcia after wrongful deportation",
+          "Trump administration pursues Kilmar Ábrego García on previously dismissed charges",
+          "DOJ officials pushed to prosecute Abrego Garcia after he fought deportation: judge"
+        ]
+      },
+      {
+        "cluster_id": 7,
+        "size": 3495,
+        "top_words": [
+          "killed",
+          "died",
+          "police",
+          "injured",
+          "attack",
+          "incident"
+        ],
+        "examples": [
+          "12 killed, 309 injured in attack on Riyadh airport",
+          "21 lives lost as terrorists target mosque in Kohat police lines",
+          "Riyadh airport attack kills 12 and injures over 300, Saudi officials say"
+        ]
+      },
+      {
+        "cluster_id": 8,
+        "size": 3386,
+        "top_words": [
+          "president",
+          "trump",
+          "iran",
+          "war",
+          "military",
+          "donald"
+        ],
+        "examples": [
+          "Donald Trump says decision on ‘massive attack’ against Iran is close",
+          "US/Israel-Iran war: Trump warns Iran of ‘heavy hit’ as Tehran steps up Gulf diplomacy",
+          "Trump hints at renewed action against Iran 'fairly soon' amid rising tensions over nuclear threat"
+        ]
+      },
+      {
+        "cluster_id": 9,
+        "size": 3287,
+        "top_words": [
+          "users",
+          "data",
+          "media",
+          "content",
+          "online",
+          "social"
+        ],
+        "examples": [
+          "X Says Australia’s Under-16 Social Media Ban Risks Interfering With Foreign Law",
+          "Australia's social media ban for children has left big tech scrambling",
+          "Australian teens bid farewell to social media as world-first ban comes into force"
+        ]
+      },
+      {
+        "cluster_id": 10,
+        "size": 3100,
+        "top_words": [
+          "world",
+          "won",
+          "win",
+          "match",
+          "team",
+          "cup"
+        ],
+        "examples": [
+          "Australia inflict narrow defeat on Wales in Nations Championship",
+          "Mikel Oyarzabal’s late winner for Spain crushes England’s Euro 2024 dream",
+          "ATP Finals: Carlos Alcaraz begins title bid with statement win over Frances Tiafoe"
+        ]
+      },
+      {
+        "cluster_id": 11,
+        "size": 3074,
+        "top_words": [
+          "openai",
+          "data",
+          "company",
+          "models",
+          "use",
+          "users"
+        ],
+        "examples": [
+          "AI leaders sign a statement asking the government to do something about automated AI",
+          "OpenAI, Anthropic and Google are working to create an AI standards body",
+          "AI Agents Are Thirsty for Power"
+        ]
+      },
+      {
+        "cluster_id": 12,
+        "size": 2913,
+        "top_words": [
+          "election",
+          "trump",
+          "president",
+          "republican",
+          "democrats",
+          "house"
+        ],
+        "examples": [
+          "Michigan’s Abdul El-Sayed is following the Mamdani playbook. It’s working",
+          "The gap between Americans identifying as Democrats over Republicans has grown",
+          "Full transcript of \"Face the Nation with Margaret Brennan,\" Oct. 18, 2026"
+        ]
+      },
+      {
+        "cluster_id": 13,
+        "size": 2899,
         "top_words": [
           "pakistan",
           "minister",
           "government",
           "pakistan's",
           "prime",
-          "court"
+          "pakistani"
         ],
         "examples": [
-          "Nation observes Youm-e-Tashakur to celebrate victory in Operation Bunyan Marsoos",
-          "PM Khan urges 'inclusive development' during trip to Quetta, Gwadar",
-          "Sunni Ittehad Council issue fatwa against terrorism"
+          "Pakistan taking steps to improve governance, PM Shehbaz assures potential Chinese investors",
+          "Sept 27 march to ensure rule of law: PTI",
+          "Pakistan stresses coordinated economic, energy response amid regional tensions"
         ]
       },
       {
-        "cluster_id": 2,
-        "size": 3141,
-        "top_words": [
-          "government",
-          "minister",
-          "inflation",
-          "rate",
-          "plans",
-          "prime"
-        ],
-        "examples": [
-          "Only four government ministers have saved money this year. Here's who",
-          "Officials told how to spend without a budget",
-          "Former treasurer says economic reform in Australia will take 'financial crisis'"
-        ]
-      },
-      {
-        "cluster_id": 3,
-        "size": 2951,
-        "top_words": [
-          "openai",
-          "users",
-          "concerns",
-          "company",
-          "use",
-          "models"
-        ],
-        "examples": [
-          "8 Google Employees Invented Modern AI. Here’s the Inside Story",
-          "Behind the Paper That Led to a Google Researcher’s Firing",
-          "Google takes another startup out of the AI race"
-        ]
-      },
-      {
-        "cluster_id": 4,
-        "size": 2800,
-        "top_words": [
-          "trump",
-          "president",
-          "election",
-          "trump's",
-          "house",
-          "republican"
-        ],
-        "examples": [
-          "Trump raises concerns over campaign in call with Rep. Max Miller amid abuse allegations",
-          "Rep. Max Miller calls for his own ethics investigation amid domestic violence allegations",
-          "Embattled GOP Rep. Max Miller loses reelection in Ohio after allegations of domestic abuse, pressure to resign"
-        ]
-      },
-      {
-        "cluster_id": 5,
-        "size": 2536,
-        "top_words": [
-          "police",
-          "year-old",
-          "died",
-          "killed",
-          "death",
-          "incident"
-        ],
-        "examples": [
-          "Young Egyptian man commits suicide after losing money through online gambling",
-          "Father, 56-year-old stepdaughter killed in New Castle, Delaware, house fire, family says",
-          "'Just horrific': Friends of Australian man who killed kids in Bali speak out"
-        ]
-      },
-      {
-        "cluster_id": 6,
-        "size": 2230,
+        "cluster_id": 14,
+        "size": 2338,
         "top_words": [
           "uae",
           "dubai",
           "abu",
           "dhabi",
           "million",
-          "global"
+          "uae's"
         ],
         "examples": [
-          "Dubai introduces world's first city-led tourism membership programme",
-          "Dubai: 400 scholarships on offer for exceptional Emirati students in private schools",
-          "Sheikh Hamdan: Dubai transforms 1,474 government services in three years under 360 Services Policy"
-        ]
-      },
-      {
-        "cluster_id": 7,
-        "size": 2151,
-        "top_words": [
-          "iran",
-          "war",
-          "iran's",
-          "trump",
-          "military",
-          "president"
-        ],
-        "examples": [
-          "US jets strike IRGC missile site on Iran’s Qeshm Island after drone attack on Bahrain",
-          "Iran launches fresh attacks on American facilities in Gulf after sixth consecutive day of US strikes",
-          "Kuwait says three border posts, offshore oil platform attacked"
-        ]
-      },
-      {
-        "cluster_id": 8,
-        "size": 2115,
-        "top_words": [
-          "best",
-          "offers",
-          "experts",
-          "products",
-          "recommend",
-          "various"
-        ],
-        "examples": [
-          "Feeling overwhelmed? These 16 staff favorites can help you relax.",
-          "Lunch boxes aren’t just for kids — these adult versions make packing lunch so much easier",
-          "Haul All Your Wet, Stinky Gear in Yeti's Waterproof Tote"
-        ]
-      },
-      {
-        "cluster_id": 9,
-        "size": 2004,
-        "top_words": [
-          "world",
-          "league",
-          "players",
-          "won",
-          "win",
-          "football"
-        ],
-        "examples": [
-          "FA Cup quiz: Can you name every FA Cup-winning team since 1872?",
-          "WSL makes agreement with clubs to avoid gambling sponsors",
-          "Shooting and scoring: Photographer Alex Pantling on capturing the world’s greatest footballers"
-        ]
-      },
-      {
-        "cluster_id": 10,
-        "size": 2003,
-        "top_words": [
-          "study",
-          "published",
-          "species",
-          "discovered",
-          "researchers",
-          "scientists"
-        ],
-        "examples": [
-          "Extremely rare ‘ghost dog’ captured on camera in Amazon rainforest",
-          "‘A dream come true’: Brazil’s blue-and-yellow macaws return to Rio after 200 years",
-          "Scientists discover stunning new Amazon fish that may already be endangered"
-        ]
-      },
-      {
-        "cluster_id": 11,
-        "size": 1963,
-        "top_words": [
-          "climate",
-          "energy",
-          "global",
-          "change",
-          "expected",
-          "power"
-        ],
-        "examples": [
-          "From doctors and teachers to lawyers, every profession has a duty to align with climate goals",
-          "Turning debt into forests: the finance tool making a comeback",
-          "UN report uses Pakistan floods to warn of more disasters"
-        ]
-      },
-      {
-        "cluster_id": 12,
-        "size": 1897,
-        "top_words": [
-          "film",
-          "streaming",
-          "content",
-          "service",
-          "series",
-          "netflix"
-        ],
-        "examples": [
-          "Chris Rock's upcoming comedy special will be Netflix's first-ever livestream",
-          "Netflix is bringing back 'Star Search' as it continues to expand into live TV",
-          "Netflix won’t be going to Cannes after all"
-        ]
-      },
-      {
-        "cluster_id": 13,
-        "size": 1715,
-        "top_words": [
-          "game",
-          "games",
-          "nintendo",
-          "switch",
-          "xbox",
-          "players"
-        ],
-        "examples": [
-          "Persona 4 Golden is out on Steam",
-          "Inside the fight to save video game history",
-          "The best PS5 games for 2025: Top PlayStation titles to play right now"
-        ]
-      },
-      {
-        "cluster_id": 14,
-        "size": 1499,
-        "top_words": [
-          "apple",
-          "iphone",
-          "camera",
-          "phone",
-          "apple's",
-          "pro"
-        ],
-        "examples": [
-          "How to Factory-Reset Your Phone Before You Sell It",
-          "I switch phones once a week — here’s how I manage the chaos",
-          "The iPhone camera is more confusing than ever"
-        ]
-      },
-      {
-        "cluster_id": 15,
-        "size": 1282,
-        "top_words": [
-          "gaming",
-          "inch",
-          "offers",
-          "performance",
-          "apple",
-          "pro"
-        ],
-        "examples": [
-          "The ASUS ProArt P16 laptop gets you the latest from AMD and a giant screen",
-          "HP Envy x2 hands-on: A Snapdragon-powered, always-on PC",
-          "Dell XPS 13 Copilot+ review: A capable AI PC, but Windows on Arm issues remain"
-        ]
-      },
-      {
-        "cluster_id": 16,
-        "size": 1197,
-        "top_words": [
-          "users",
-          "social",
-          "media",
-          "content",
-          "online",
-          "meta"
-        ],
-        "examples": [
-          "How to tweak your online platform algorithms",
-          "Facebook's own research warned its algorithms exploit 'divisiveness'",
-          "How the Facebook ‘like’ button ruined the internet"
-        ]
-      },
-      {
-        "cluster_id": 17,
-        "size": 1138,
-        "top_words": [
-          "electric",
-          "vehicles",
-          "tesla",
-          "vehicle",
-          "company",
-          "plans"
-        ],
-        "examples": [
-          "‘Flying Cars’ Will Take Off in American Skies This Summer",
-          "UK's first air taxi centre opens as we 'move closer to flying cars'",
-          "Flying car completes first-ever test flight between airports in 35 minutes"
-        ]
-      },
-      {
-        "cluster_id": 18,
-        "size": 1021,
-        "top_words": [
-          "ceo",
-          "nvidia",
-          "jensen",
-          "huang",
-          "nvidia's",
-          "chinese"
-        ],
-        "examples": [
-          "Pfizer CFO Dave Denton to leave company in August",
-          "Five things we know after Jensen Huang resigns as Nvidia CEO",
-          "Nvidia CEO Jensen Huang resigns after affair with suspected Chinese spy"
-        ]
-      },
-      {
-        "cluster_id": 19,
-        "size": 1017,
-        "top_words": [
-          "music",
-          "album",
-          "known",
-          "explores",
-          "art",
-          "life"
-        ],
-        "examples": [
-          "New Australian musical celebrates the young women who take their boy-band love to extremes",
-          "'I love that diva': Why Yve wants to bring Shakespeare to a new generation",
-          "Heavy metal but no tutus in new Macbeth ballet production"
-        ]
-      },
-      {
-        "cluster_id": 20,
-        "size": 827,
-        "top_words": [
-          "space",
-          "mission",
-          "moon",
-          "earth",
-          "nasa",
-          "launch"
-        ],
-        "examples": [
-          "Huge chunks of rocket fall from the sky",
-          "China casts doubt on origin of rocket debris about to slam into the Moon",
-          "Earth’s next mini-moon might be space junk from the 1960s"
-        ]
-      },
-      {
-        "cluster_id": 21,
-        "size": 799,
-        "top_words": [
-          "sound",
-          "audio",
-          "noise",
-          "earbuds",
-          "offer",
-          "priced"
-        ],
-        "examples": [
-          "This is when external DACs for your phone are worth buying",
-          "Bluetooth Auracast is everywhere at CES 2024. So, what is it?",
-          "How to get the best audio out of your PC"
-        ]
-      },
-      {
-        "cluster_id": 22,
-        "size": 777,
-        "top_words": [
-          "ukraine",
-          "russia",
-          "russian",
-          "president",
-          "ukrainian",
-          "russia's"
-        ],
-        "examples": [
-          "Ukraine seeks urgent air defence support as Russia reportedly prepares massive assault",
-          "Europe's coalition trains for a role in postwar Ukraine",
-          "Trump, NATO chief caution Russia as attacks on Ukraine’s energy infrastructure intensify"
-        ]
-      },
-      {
-        "cluster_id": 23,
-        "size": 765,
-        "top_words": [
-          "president",
-          "minister",
-          "election",
-          "government",
-          "protests",
-          "prime"
-        ],
-        "examples": [
-          "Trump is avoiding the World Cup because it’s packed with good things he doesn’t like",
-          "Millions of Spaniards stage general strike",
-          "Millions join Spain’s first general strike in 14 years in protest at housing costs"
-        ]
-      },
-      {
-        "cluster_id": 24,
-        "size": 730,
-        "top_words": [
-          "space",
-          "telescope",
-          "discovered",
-          "published",
-          "study",
-          "astronomers"
-        ],
-        "examples": [
-          "Starquakes Might Solve the Mysteries of Stellar Magnetism",
-          "The hottest catalog of the year: Comprehensive list of slow-building solar flares",
-          "Alien signals may be hiding where we rarely listen"
-        ]
-      },
-      {
-        "cluster_id": 25,
-        "size": 725,
-        "top_words": [
-          "vaccine",
-          "cases",
-          "health",
-          "outbreak",
-          "measles",
-          "covid-"
-        ],
-        "examples": [
-          "Scientists bring socioeconomic status at the forefront of epidemic modelling",
-          "There Are So Many Conspiracy Theories About Dolly Parton and Vaccines",
-          "Parents weigh in on returning to school amid COVID-19"
-        ]
-      },
-      {
-        "cluster_id": 26,
-        "size": 713,
-        "top_words": [
-          "university",
-          "education",
-          "students",
-          "government",
-          "young",
-          "million"
-        ],
-        "examples": [
-          "NI Education reforms: Fewer schools and 'cashless' school meals",
-          "I spend hundreds on tutors for my child – does that make me a middle-class hypocrite?",
-          "NI Education: Schools built using private money cost an extra £1bn"
-        ]
-      },
-      {
-        "cluster_id": 27,
-        "size": 712,
-        "top_words": [
-          "billion",
-          "company",
-          "ipo",
-          "anthropic",
-          "ceo",
-          "trillion"
-        ],
-        "examples": [
-          "Salesforce stock jumps 18% on AI growth and Anthropic investment gain",
-          "How Iceland's Blue Lagoon is faring after its long-awaited stock market debut",
-          "Anthropic IPO fails to calm AI jitters as tech stocks dip"
-        ]
-      },
-      {
-        "cluster_id": 28,
-        "size": 705,
-        "top_words": [
-          "smart",
-          "home",
-          "offers",
-          "devices",
-          "amazon",
-          "users"
-        ],
-        "examples": [
-          "10 Smart Gadgets That Could Instantly Upgrade Your Backyard",
-          "This Philips Hue Lightstrip Can Brighten Your PC for Work or Play",
-          "Banish the Dark With This Smart Portable Lamp"
-        ]
-      },
-      {
-        "cluster_id": 29,
-        "size": 688,
-        "top_words": [
-          "trump",
-          "million",
-          "elon",
-          "president",
-          "musk",
-          "billion"
-        ],
-        "examples": [
-          "Trump Media strikes $2.5 billion deal aimed at buying bitcoin tokens. Here's what's behind the move.",
-          "How Much Are Donald Trump’s Truth Social Shares Worth?",
-          "Truth Social to sell Wall Street firms the ‘fastest’ access to Trump’s posts"
-        ]
-      },
-      {
-        "cluster_id": 30,
-        "size": 676,
-        "top_words": [
-          "israeli",
-          "israel",
-          "gaza",
-          "israel's",
-          "benjamin",
-          "netanyahu"
-        ],
-        "examples": [
-          "Netanyahu: No safe passage for 200 Hamas militants trapped in Rafah",
-          "Lod: Why an Israeli town's mayor is warning of civil war",
-          "Israel defence minister approves plan to conquer Gaza City"
-        ]
-      },
-      {
-        "cluster_id": 31,
-        "size": 642,
-        "top_words": [
-          "stocks",
-          "stock",
-          "market",
-          "shares",
-          "tech",
-          "company"
-        ],
-        "examples": [
-          "This photonics stock is already up 600% in one year. Now it's breaking out again",
-          "Compass v Ocado proves bottom-line profits and dividends still matter",
-          "Company that bet big on Trump-backed crypto says its fortunes have improved"
-        ]
-      },
-      {
-        "cluster_id": 32,
-        "size": 629,
-        "top_words": [
-          "health",
-          "care",
-          "government",
-          "million",
-          "nhs",
-          "women"
-        ],
-        "examples": [
-          "Why MPs have been urged to ‘grasp the nettle’ over NHS maternity changes",
-          "Basildon mothers react to hospital's gas and air suspension",
-          "Greener maternity care starts with changing hospitals, without putting pressure on pregnant women"
-        ]
-      },
-      {
-        "cluster_id": 33,
-        "size": 623,
-        "top_words": [
-          "australia",
-          "cricket",
-          "match",
-          "team",
-          "nations",
-          "england"
-        ],
-        "examples": [
-          "England v Australia: Max Jorgensen aims to repeat Twickenham history",
-          "Duckett slams century as England thrash Australia to win ODI series",
-          "England lose T20 opener against Australia after thrilling finale in Melbourne"
-        ]
-      },
-      {
-        "cluster_id": 34,
-        "size": 622,
-        "top_words": [
-          "china",
-          "president",
-          "trump",
-          "chinese",
-          "jinping",
-          "meeting"
-        ],
-        "examples": [
-          "U.S. and regional powers hold joint military drills amid tensions with China",
-          "Trump announces new \"Trump class\" of Navy battleships",
-          "Trump raises stakes of Asia trip with Kim Jong Un invite"
-        ]
-      },
-      {
-        "cluster_id": 35,
-        "size": 614,
-        "top_words": [
-          "tariffs",
-          "trump",
-          "president",
-          "trade",
-          "trump's",
-          "tariff"
-        ],
-        "examples": [
-          "Thailand tariff deal: The shock, chaos and negotiations",
-          "Trump threatens EU with ‘much higher’ tariffs if no trade deal signed by new deadline",
-          "Trump to remove whisky tariffs after King's visit"
-        ]
-      },
-      {
-        "cluster_id": 36,
-        "size": 596,
-        "top_words": [
-          "published",
-          "quantum",
-          "researchers",
-          "university",
-          "team",
-          "scientists"
-        ],
-        "examples": [
-          "Atom laser creates reflective patterns similar to light",
-          "Photons collide in the void: Quantum simulation creates light out of nothing",
-          "Quantum researchers cause controlled 'wobble' in the nucleus of a single atom"
-        ]
-      },
-      {
-        "cluster_id": 37,
-        "size": 592,
-        "top_words": [
-          "won",
-          "grand",
-          "prix",
-          "world",
-          "title",
-          "formula"
-        ],
-        "examples": [
-          "Yamaha withdraws from Qatar MotoGP over safety fears",
-          "Yamaha discontinues bike assembly",
-          "Abu Dhabi F1 grand prix: Norris, Verstappen, and Piastri take it to the wire"
-        ]
-      },
-      {
-        "cluster_id": 38,
-        "size": 574,
-        "top_words": [
-          "watch",
-          "apple",
-          "offers",
-          "battery",
-          "tracking",
-          "users"
-        ],
-        "examples": [
-          "A watch that draws the time in powder is not for the impatient.",
-          "How to Use Satellite Communications on the Garmin Fenix 8 Pro",
-          "WIMM One Android wearable gets developer release"
-        ]
-      },
-      {
-        "cluster_id": 39,
-        "size": 556,
-        "top_words": [
-          "trump",
-          "administration",
-          "ice",
-          "deported",
-          "immigration",
-          "deportation"
-        ],
-        "examples": [
-          "ICE (US Immigration and Customs Enforcement)",
-          "ICE detains man in Massachusetts after he picks up lottery winnings",
-          "Woman detained by ICE at Denver International Airport while departing for California"
-        ]
-      },
-      {
-        "cluster_id": 40,
-        "size": 539,
-        "top_words": [
-          "work",
-          "study",
-          "health",
-          "women",
-          "research",
-          "social"
-        ],
-        "examples": [
-          "Highly successful people often make this 1 mistake that causes anxiety and regret, says therapist—how to avoid it",
-          "How to deal with disappointment – by an expert in this misunderstood emotion",
-          "Why do some people feel life is so unfair? Understanding this may help explain conspiracy beliefs"
-        ]
-      },
-      {
-        "cluster_id": 41,
-        "size": 491,
-        "top_words": [
-          "cricket",
-          "pakistan",
-          "india",
-          "scored",
-          "match",
-          "cup"
-        ],
-        "examples": [
-          "Maaz Sadaqat is mass! Viral no look six, maiden T20I fifty, and a Pakistan victory against Sri Lanka",
-          "Asia Cup: Shoaib Akhtar tears into Agha’s captaincy after Pakistan’s defeat to India",
-          "Rajat Patidar meets hardcore fan with tattoos who waited 7 days to see him"
-        ]
-      },
-      {
-        "cluster_id": 42,
-        "size": 491,
-        "top_words": [
-          "data",
-          "security",
-          "systems",
-          "affected",
-          "services",
-          "hackers"
-        ],
-        "examples": [
-          "Equifax Officially Has No Excuse",
-          "Over 1,000 US businesses hit with the same cyberattack as Target",
-          "Websites across the internet go down as hackers launch millions of cyber attacks"
-        ]
-      },
-      {
-        "cluster_id": 43,
-        "size": 405,
-        "top_words": [
-          "study",
-          "published",
-          "ice",
-          "scientists",
-          "led",
-          "university"
-        ],
-        "examples": [
-          "Antarctica has a strange gravity hole and scientists finally know why",
-          "Small currents, big impact: Satellite breakthrough reveals hidden ocean forces",
-          "These strange pink rocks just revealed a hidden giant beneath Antarctica"
-        ]
-      },
-      {
-        "cluster_id": 44,
-        "size": 403,
-        "top_words": [
-          "film",
-          "november",
-          "india",
-          "indian",
-          "actor",
-          "bollywood"
-        ],
-        "examples": [
-          "Aishwarya Rai Bachchan's rare family moment with Aaradhya: Daughter wears a crown in birthday pictures shared by sister-in-law Shrima Rai",
-          "Superstar Rajinikanth's stylish appearance with grandson Yathra wins hearts as daughter Aishwarya shares rare family photo",
-          "‘My boy is a man now’: Archana Puran Singh gets emotional as son Aaryamann shows off his renovated Mumbai bungalow."
-        ]
-      },
-      {
-        "cluster_id": 45,
-        "size": 369,
-        "top_words": [
-          "data",
-          "centers",
-          "energy",
-          "center",
-          "power",
-          "concerns"
-        ],
-        "examples": [
-          "NTT Data: Derry AI centre to create 200 new jobs",
-          "NZ’s AI data centre boom: who benefits from the build-out?",
-          "The critical tech staying safe by going underground"
-        ]
-      },
-      {
-        "cluster_id": 46,
-        "size": 355,
-        "top_words": [
-          "prince",
-          "royal",
-          "princess",
-          "william",
-          "kate",
-          "charles"
-        ],
-        "examples": [
-          "‘Fixated’ stalker came within feet of Prince Harry on latest UK visit",
-          "Meghan Markle and Prince Harry give first look at life back in the UK",
-          "Prince Harry's memoir, 'Spare,' hits bookshelves"
+          "Flying from Dubai, Abu Dhabi or Sharjah? Check today’s flight delays, cancellations and Saudi route updates",
+          "Nearly 125,000 new-economy firms now operate in the UAE",
+          "UAE: New multi-sensory art attraction opens in Abu Dhabi today"
         ]
       }
     ],
@@ -986,391 +443,199 @@
     "random_seed": 42
   },
   "labeling": {
-    "created_at": "2026-12-02T05:07:35+00:00",
+    "created_at": "2026-12-02T16:57:02+00:00",
     "model": "meta-llama/llama-3.3-70b-instruct (open-source, via OpenRouter API)",
     "method": "A: the LLM named each cluster from its top words, main sources and 10 most typical headlines. B: the LLM grouped the cluster labels into 8-15 categories with rules (every cluster in exactly one category, no catch-all 'Other' class); broken rules were sent back to the LLM to fix. C: the mapping was reviewed by hand before applying.",
     "llm_usage": {
-      "calls": 1,
-      "tokens_in": 1703,
-      "tokens_out": 818,
+      "calls": 16,
+      "tokens_in": 5674,
+      "tokens_out": 962,
       "model": "meta-llama/llama-3.3-70b-instruct",
-      "finished_at": "2026-12-02T04:53:30+00:00"
+      "finished_at": "2026-12-02T16:21:52+00:00"
     },
-    "n_clusters": 47,
+    "n_clusters": 15,
     "n_categories": 11,
     "categories": [
       {
         "category_id": 0,
-        "name": "Business",
-        "size": 9048,
-        "pct": 15.58,
+        "name": "Politics",
+        "size": 9528,
+        "pct": 16.41,
         "clusters": [
-          "2: Government Economic Plans",
-          "6: UAE Development News",
-          "18: Nvidia CEO Scandal",
-          "27: AI Tech Stocks",
-          "29: Trump's Crypto Ventures",
-          "31: Stock Market News",
-          "35: Trump Trade Tariffs"
+          "6: US Courts & Trump Administration",
+          "12: US Midterm Elections",
+          "13: Pakistan Politics"
         ]
       },
       {
         "category_id": 1,
-        "name": "Politics",
-        "size": 8085,
-        "pct": 13.92,
+        "name": "Gadgets & Deals",
+        "size": 6761,
+        "pct": 11.64,
         "clusters": [
-          "1: Pakistan News",
-          "4: GOP Ethics Scandals",
-          "23: Spain Protests",
-          "26: Education Reforms",
-          "39: ICE Detentions"
+          "0: Gadget Reviews & Deals"
         ]
       },
       {
         "category_id": 2,
-        "name": "Gadgets & Reviews",
-        "size": 6974,
-        "pct": 12.01,
+        "name": "Technology & AI",
+        "size": 6361,
+        "pct": 10.95,
         "clusters": [
-          "8: Product Recommendations",
-          "14: Smartphone News",
-          "15: Laptop Reviews",
-          "21: Audio Technology",
-          "28: Smart Home Devices",
-          "38: Smartwatch News"
+          "9: Social Media Regulation",
+          "11: AI Safety Concerns"
         ]
       },
       {
         "category_id": 3,
-        "name": "Technology",
-        "size": 6146,
-        "pct": 10.58,
+        "name": "Middle East",
+        "size": 5724,
+        "pct": 9.86,
         "clusters": [
-          "3: AI Tech News",
-          "16: Social Media Regulation",
-          "17: Electric Vehicle News",
-          "42: Cyber Security Breaches",
-          "45: AI Data Centers"
+          "8: US-Iran Conflict",
+          "14: UAE News"
         ]
       },
       {
         "category_id": 4,
-        "name": "Health",
-        "size": 5443,
-        "pct": 9.37,
+        "name": "Entertainment",
+        "size": 5476,
+        "pct": 9.43,
         "clusters": [
-          "0: Health Research",
-          "25: Vaccine News",
-          "32: NHS Maternity Care",
-          "40: Mental Health Productivity"
+          "1: Entertainment News"
         ]
       },
       {
         "category_id": 5,
-        "name": "Entertainment",
-        "size": 5387,
-        "pct": 9.28,
+        "name": "Economy",
+        "size": 5333,
+        "pct": 9.18,
         "clusters": [
-          "12: Netflix Streaming News",
-          "13: Video Game News",
-          "19: Arts and Music",
-          "44: Bollywood Celebrity News",
-          "46: Royal Family News"
+          "2: Cost of Living & Energy Prices"
         ]
       },
       {
         "category_id": 6,
-        "name": "International",
-        "size": 4226,
-        "pct": 7.28,
+        "name": "Health",
+        "size": 4258,
+        "pct": 7.33,
         "clusters": [
-          "7: Iran Gulf Conflict",
-          "22: Ukraine Russia Conflict",
-          "30: Israel Gaza Conflict",
-          "34: US China Tensions"
+          "3: Medical Research"
         ]
       },
       {
         "category_id": 7,
-        "name": "Science & Space",
-        "size": 4156,
-        "pct": 7.16,
+        "name": "Science",
+        "size": 4061,
+        "pct": 6.99,
         "clusters": [
-          "10: New Species Discoveries",
-          "20: Space Debris Crash",
-          "24: Space Discoveries",
-          "36: Quantum Physics Breakthroughs"
+          "4: Science Discoveries"
         ]
       },
       {
         "category_id": 8,
-        "name": "Sports",
-        "size": 3710,
-        "pct": 6.39,
+        "name": "Business & Markets",
+        "size": 3982,
+        "pct": 6.86,
         "clusters": [
-          "9: Football News",
-          "33: England vs Australia",
-          "37: F1 Title Race",
-          "41: India Pakistan Cricket"
+          "5: Big Tech Business & Markets"
         ]
       },
       {
         "category_id": 9,
-        "name": "Crime",
-        "size": 2536,
-        "pct": 4.37,
+        "name": "Crime & Violence",
+        "size": 3495,
+        "pct": 6.02,
         "clusters": [
-          "5: Fatal Incidents"
+          "7: Attacks, Crime & Incidents"
         ]
       },
       {
         "category_id": 10,
-        "name": "Environment",
-        "size": 2368,
-        "pct": 4.08,
+        "name": "Sports",
+        "size": 3100,
+        "pct": 5.34,
         "clusters": [
-          "11: Climate Change",
-          "43: Antarctic Climate Research"
+          "10: International Sports"
         ]
       }
     ],
-    "imbalance_ratio": 3.82,
+    "imbalance_ratio": 3.07,
     "cluster_labels": [
       {
         "cluster_id": 0,
-        "label": "Health Research",
-        "size": 3550
+        "label": "Gadget Reviews & Deals",
+        "size": 6761
       },
       {
         "cluster_id": 1,
-        "label": "Pakistan News",
-        "size": 3251
+        "label": "Entertainment News",
+        "size": 5476
       },
       {
         "cluster_id": 2,
-        "label": "Government Economic Plans",
-        "size": 3141
+        "label": "Cost of Living & Energy Prices",
+        "size": 5333
       },
       {
         "cluster_id": 3,
-        "label": "AI Tech News",
-        "size": 2951
+        "label": "Medical Research",
+        "size": 4258
       },
       {
         "cluster_id": 4,
-        "label": "GOP Ethics Scandals",
-        "size": 2800
+        "label": "Science Discoveries",
+        "size": 4061
       },
       {
         "cluster_id": 5,
-        "label": "Fatal Incidents",
-        "size": 2536
+        "label": "Big Tech Business & Markets",
+        "size": 3982
       },
       {
         "cluster_id": 6,
-        "label": "UAE Development News",
-        "size": 2230
+        "label": "US Courts & Trump Administration",
+        "size": 3716
       },
       {
         "cluster_id": 7,
-        "label": "Iran Gulf Conflict",
-        "size": 2151
+        "label": "Attacks, Crime & Incidents",
+        "size": 3495
       },
       {
         "cluster_id": 8,
-        "label": "Product Recommendations",
-        "size": 2115
+        "label": "US-Iran Conflict",
+        "size": 3386
       },
       {
         "cluster_id": 9,
-        "label": "Football News",
-        "size": 2004
+        "label": "Social Media Regulation",
+        "size": 3287
       },
       {
         "cluster_id": 10,
-        "label": "New Species Discoveries",
-        "size": 2003
+        "label": "International Sports",
+        "size": 3100
       },
       {
         "cluster_id": 11,
-        "label": "Climate Change",
-        "size": 1963
+        "label": "AI Safety Concerns",
+        "size": 3074
       },
       {
         "cluster_id": 12,
-        "label": "Netflix Streaming News",
-        "size": 1897
+        "label": "US Midterm Elections",
+        "size": 2913
       },
       {
         "cluster_id": 13,
-        "label": "Video Game News",
-        "size": 1715
+        "label": "Pakistan Politics",
+        "size": 2899
       },
       {
         "cluster_id": 14,
-        "label": "Smartphone News",
-        "size": 1499
-      },
-      {
-        "cluster_id": 15,
-        "label": "Laptop Reviews",
-        "size": 1282
-      },
-      {
-        "cluster_id": 16,
-        "label": "Social Media Regulation",
-        "size": 1197
-      },
-      {
-        "cluster_id": 17,
-        "label": "Electric Vehicle News",
-        "size": 1138
-      },
-      {
-        "cluster_id": 18,
-        "label": "Nvidia CEO Scandal",
-        "size": 1021
-      },
-      {
-        "cluster_id": 19,
-        "label": "Arts and Music",
-        "size": 1017
-      },
-      {
-        "cluster_id": 20,
-        "label": "Space Debris Crash",
-        "size": 827
-      },
-      {
-        "cluster_id": 21,
-        "label": "Audio Technology",
-        "size": 799
-      },
-      {
-        "cluster_id": 22,
-        "label": "Ukraine Russia Conflict",
-        "size": 777
-      },
-      {
-        "cluster_id": 23,
-        "label": "Spain Protests",
-        "size": 765
-      },
-      {
-        "cluster_id": 24,
-        "label": "Space Discoveries",
-        "size": 730
-      },
-      {
-        "cluster_id": 25,
-        "label": "Vaccine News",
-        "size": 725
-      },
-      {
-        "cluster_id": 26,
-        "label": "Education Reforms",
-        "size": 713
-      },
-      {
-        "cluster_id": 27,
-        "label": "AI Tech Stocks",
-        "size": 712
-      },
-      {
-        "cluster_id": 28,
-        "label": "Smart Home Devices",
-        "size": 705
-      },
-      {
-        "cluster_id": 29,
-        "label": "Trump's Crypto Ventures",
-        "size": 688
-      },
-      {
-        "cluster_id": 30,
-        "label": "Israel Gaza Conflict",
-        "size": 676
-      },
-      {
-        "cluster_id": 31,
-        "label": "Stock Market News",
-        "size": 642
-      },
-      {
-        "cluster_id": 32,
-        "label": "NHS Maternity Care",
-        "size": 629
-      },
-      {
-        "cluster_id": 33,
-        "label": "England vs Australia",
-        "size": 623
-      },
-      {
-        "cluster_id": 34,
-        "label": "US China Tensions",
-        "size": 622
-      },
-      {
-        "cluster_id": 35,
-        "label": "Trump Trade Tariffs",
-        "size": 614
-      },
-      {
-        "cluster_id": 36,
-        "label": "Quantum Physics Breakthroughs",
-        "size": 596
-      },
-      {
-        "cluster_id": 37,
-        "label": "F1 Title Race",
-        "size": 592
-      },
-      {
-        "cluster_id": 38,
-        "label": "Smartwatch News",
-        "size": 574
-      },
-      {
-        "cluster_id": 39,
-        "label": "ICE Detentions",
-        "size": 556
-      },
-      {
-        "cluster_id": 40,
-        "label": "Mental Health Productivity",
-        "size": 539
-      },
-      {
-        "cluster_id": 41,
-        "label": "India Pakistan Cricket",
-        "size": 491
-      },
-      {
-        "cluster_id": 42,
-        "label": "Cyber Security Breaches",
-        "size": 491
-      },
-      {
-        "cluster_id": 43,
-        "label": "Antarctic Climate Research",
-        "size": 405
-      },
-      {
-        "cluster_id": 44,
-        "label": "Bollywood Celebrity News",
-        "size": 403
-      },
-      {
-        "cluster_id": 45,
-        "label": "AI Data Centers",
-        "size": 369
-      },
-      {
-        "cluster_id": 46,
-        "label": "Royal Family News",
-        "size": 355
+        "label": "UAE News",
+        "size": 2338
       }
     ],
     "output_files": [

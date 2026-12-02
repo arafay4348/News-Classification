@@ -7,6 +7,7 @@ import json
 import logging
 import os
 import random
+from datetime import datetime, timezone
 
 import numpy as np
 
@@ -22,6 +23,10 @@ def project_path(p):
 def load_config():
     with open(os.path.join(CLUSTER_DIR, "config.json"), "r", encoding="utf-8") as f:
         return json.load(f)
+
+
+def now_iso():
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
 def set_seed(seed):
@@ -71,4 +76,6 @@ def to_builtin(x):
         return int(x)
     if isinstance(x, np.floating):
         return round(float(x), 4)
+    if isinstance(x, np.bool_):
+        return bool(x)
     return x
