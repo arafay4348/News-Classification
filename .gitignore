@@ -234,3 +234,6 @@ Train-Test_Data/*.csv
 *.pt
 # Old experiment files (not part of the final pipeline)
 Processed_Data/*gemma*
+
+# backups made before data fixes
+*.bak

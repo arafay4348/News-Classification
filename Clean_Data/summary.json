@@ -253,5 +253,28 @@
     "date": {
       "min_year": 2000
     }
+  },
+  "encoding_fix": {
+    "created_at": "2026-12-02T17:48:39+00:00",
+    "why": "Lost-byte mojibake (e.g. NASAâs) that ftfy could not repair; the right character was chosen from context (apostrophe, quote, dash, euro sign, soft hyphen, a few names). Real words with â are protected.",
+    "files": {
+      "Processed_Data/processed_data.csv": {
+        "rows": 58079,
+        "changed": {
+          "title": 520,
+          "embedding_text": 523,
+          "summary": 5
+        },
+        "still_suspicious": {}
+      },
+      "Cluster_Data/cluster_data.csv": {
+        "rows": 58079,
+        "changed": {
+          "title": 520,
+          "summary": 5
+        },
+        "still_suspicious": {}
+      }
+    }
   }
 }
