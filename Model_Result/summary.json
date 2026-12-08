@@ -1,0 +1,242 @@
+{
+  "training": {
+    "model": "roberta-base (transformer encoder, fine-tuned end to end)",
+    "architecture": "encoder -> mean pooling -> dropout -> linear layer (768 -> 11 categories)",
+    "device": "cuda (Tesla T4)",
+    "mixed_precision_fp16": true,
+    "parameters_million": 124.7,
+    "train_articles": 46463,
+    "val_articles": 5808,
+    "max_length_tokens": 128,
+    "pct_texts_truncated": 23.13,
+    "hyperparameters": {
+      "batch_size": 32,
+      "learning_rate": 2e-05,
+      "weight_decay": 0.01,
+      "warmup_ratio": 0.1,
+      "max_grad_norm": 1.0,
+      "seed": 42,
+      "epochs_planned": 6,
+      "optimizer": "AdamW",
+      "scheduler": "linear warmup + linear decay"
+    },
+    "imbalance_handling": "weighted cross-entropy (weights from the train set)",
+    "class_weights": {
+      "Politics": 0.6368,
+      "Gadgets & Deals": 0.7373,
+      "Technology & AI": 0.79,
+      "Economy": 0.9127,
+      "Health": 1.0856,
+      "Business & Markets": 1.1201,
+      "Entertainment": 1.1805,
+      "Science": 1.1932,
+      "World Affairs": 1.2322,
+      "Crime & Violence": 1.3482,
+      "Sports": 1.5167
+    },
+    "early_stopping": {
+      "patience_epochs": 2,
+      "stopped_early": false
+    },
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 0.6828,
+        "val_loss": 0.4409,
+        "val_accuracy": 0.8581,
+        "val_macro_f1": 0.8564,
+        "val_weighted_f1": 0.8582
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.3123,
+        "val_loss": 0.3623,
+        "val_accuracy": 0.8772,
+        "val_macro_f1": 0.8782,
+        "val_weighted_f1": 0.8776
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.1989,
+        "val_loss": 0.3842,
+        "val_accuracy": 0.8762,
+        "val_macro_f1": 0.8776,
+        "val_weighted_f1": 0.8766
+      },
+      {
+        "epoch": 4,
+        "train_loss": 0.1181,
+        "val_loss": 0.4575,
+        "val_accuracy": 0.8788,
+        "val_macro_f1": 0.8797,
+        "val_weighted_f1": 0.8791
+      },
+      {
+        "epoch": 5,
+        "train_loss": 0.0662,
+        "val_loss": 0.5025,
+        "val_accuracy": 0.8824,
+        "val_macro_f1": 0.8833,
+        "val_weighted_f1": 0.8827
+      },
+      {
+        "epoch": 6,
+        "train_loss": 0.0348,
+        "val_loss": 0.5717,
+        "val_accuracy": 0.8841,
+        "val_macro_f1": 0.8852,
+        "val_weighted_f1": 0.8843
+      }
+    ],
+    "best_epoch": 6,
+    "best_val_macro_f1": 0.8852,
+    "best_val_accuracy": 0.8841,
+    "minutes_this_run": 39.6,
+    "limit_used": null,
+    "files": [
+      "Model_Result/best_model.pt",
+      "Model_Result/checkpoint/last.pt",
+      "Model_Result/history.json",
+      "Model_Result/plots/training_history.png"
+    ]
+  },
+  "test": {
+    "best_model_epoch": 6,
+    "test_articles": 5808,
+    "accuracy": 0.8881,
+    "macro_f1": 0.8865,
+    "weighted_f1": 0.8881,
+    "per_class": {
+      "Politics": {
+        "precision": 0.9141,
+        "recall": 0.9119,
+        "f1": 0.913,
+        "support": 829
+      },
+      "Gadgets & Deals": {
+        "precision": 0.925,
+        "recall": 0.9134,
+        "f1": 0.9192,
+        "support": 716
+      },
+      "Technology & AI": {
+        "precision": 0.8754,
+        "recall": 0.8832,
+        "f1": 0.8793,
+        "support": 668
+      },
+      "Economy": {
+        "precision": 0.8584,
+        "recall": 0.8584,
+        "f1": 0.8584,
+        "support": 579
+      },
+      "Health": {
+        "precision": 0.8628,
+        "recall": 0.8912,
+        "f1": 0.8768,
+        "support": 487
+      },
+      "Business & Markets": {
+        "precision": 0.8492,
+        "recall": 0.8708,
+        "f1": 0.8598,
+        "support": 472
+      },
+      "Entertainment": {
+        "precision": 0.8498,
+        "recall": 0.8479,
+        "f1": 0.8488,
+        "support": 447
+      },
+      "Science": {
+        "precision": 0.9129,
+        "recall": 0.9253,
+        "f1": 0.9191,
+        "support": 442
+      },
+      "World Affairs": {
+        "precision": 0.9212,
+        "recall": 0.8738,
+        "f1": 0.8969,
+        "support": 428
+      },
+      "Crime & Violence": {
+        "precision": 0.8501,
+        "recall": 0.8393,
+        "f1": 0.8447,
+        "support": 392
+      },
+      "Sports": {
+        "precision": 0.9366,
+        "recall": 0.9339,
+        "f1": 0.9353,
+        "support": 348
+      }
+    },
+    "clear_articles_half": {
+      "accuracy": 0.9759,
+      "macro_f1": 0.9752
+    },
+    "unclear_articles_half": {
+      "accuracy": 0.8002,
+      "macro_f1": 0.7992
+    },
+    "note": "Labels come from clustering + LLM labelling (Step 6-7), not from humans. 'Unclear' = articles that sat between two clusters (low margin in Step 6); their labels are less certain, so lower scores there are expected.",
+    "mean_confidence_correct": 0.9849,
+    "mean_confidence_wrong": 0.8853,
+    "top_confusions": [
+      {
+        "true": "Politics",
+        "predicted": "Economy",
+        "count": 22
+      },
+      {
+        "true": "Technology & AI",
+        "predicted": "Gadgets & Deals",
+        "count": 21
+      },
+      {
+        "true": "Crime & Violence",
+        "predicted": "Politics",
+        "count": 20
+      },
+      {
+        "true": "Gadgets & Deals",
+        "predicted": "Technology & AI",
+        "count": 20
+      },
+      {
+        "true": "Economy",
+        "predicted": "Business & Markets",
+        "count": 19
+      },
+      {
+        "true": "Economy",
+        "predicted": "Health",
+        "count": 18
+      },
+      {
+        "true": "Politics",
+        "predicted": "Crime & Violence",
+        "count": 17
+      },
+      {
+        "true": "Gadgets & Deals",
+        "predicted": "Entertainment",
+        "count": 17
+      }
+    ],
+    "files": [
+      "Model_Result/test_predictions.csv",
+      "Model_Result/classification_report.txt",
+      "Model_Result/plots/confusion_matrix_test.png"
+    ]
+  },
+  "evaluation_train": {
+    "articles": 46463,
+    "accuracy": 0.9957,
+    "macro_f1": 0.996,
+    "weighted_f1": 0.9957
+  }
+}

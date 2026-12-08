@@ -1,0 +1,123 @@
+{
+  "created_at": "2026-12-04T07:09:06+00:00",
+  "input": "Cluster_Data/cluster_data.csv",
+  "articles_in": 58079,
+  "duplicate_titles_removed": 0,
+  "articles_used": 58079,
+  "text": "title + '. ' + summary (LLM summary from Step 3)",
+  "split": {
+    "method": "stratified by category",
+    "seed": 42,
+    "train": 46463,
+    "val": 5808,
+    "test": 5808,
+    "shares": "80 / 10 / 10"
+  },
+  "n_classes": 11,
+  "train_label_filter": {
+    "rule": "off: unsure labels were fixed one by one by the LLM in Clustering/relabel.py",
+    "removed": 0,
+    "val_and_test": "not filtered (honest scores)"
+  },
+  "imbalance_handling": "class weights in the loss, computed from the train set only; val and test keep the real class shares",
+  "text_length_words": {
+    "mean": 81.3,
+    "max": 193
+  },
+  "per_class": {
+    "Politics": {
+      "label": 0,
+      "train": 6633,
+      "train_removed_low_margin": 0,
+      "val": 829,
+      "test": 829,
+      "class_weight": 0.6368
+    },
+    "Gadgets & Deals": {
+      "label": 1,
+      "train": 5729,
+      "train_removed_low_margin": 0,
+      "val": 717,
+      "test": 716,
+      "class_weight": 0.7373
+    },
+    "Technology & AI": {
+      "label": 2,
+      "train": 5347,
+      "train_removed_low_margin": 0,
+      "val": 669,
+      "test": 668,
+      "class_weight": 0.79
+    },
+    "Economy": {
+      "label": 3,
+      "train": 4628,
+      "train_removed_low_margin": 0,
+      "val": 578,
+      "test": 579,
+      "class_weight": 0.9127
+    },
+    "Health": {
+      "label": 4,
+      "train": 3891,
+      "train_removed_low_margin": 0,
+      "val": 486,
+      "test": 487,
+      "class_weight": 1.0856
+    },
+    "Business & Markets": {
+      "label": 5,
+      "train": 3771,
+      "train_removed_low_margin": 0,
+      "val": 471,
+      "test": 472,
+      "class_weight": 1.1201
+    },
+    "Entertainment": {
+      "label": 6,
+      "train": 3578,
+      "train_removed_low_margin": 0,
+      "val": 447,
+      "test": 447,
+      "class_weight": 1.1805
+    },
+    "Science": {
+      "label": 7,
+      "train": 3540,
+      "train_removed_low_margin": 0,
+      "val": 443,
+      "test": 442,
+      "class_weight": 1.1932
+    },
+    "World Affairs": {
+      "label": 8,
+      "train": 3428,
+      "train_removed_low_margin": 0,
+      "val": 429,
+      "test": 428,
+      "class_weight": 1.2322
+    },
+    "Crime & Violence": {
+      "label": 9,
+      "train": 3133,
+      "train_removed_low_margin": 0,
+      "val": 391,
+      "test": 392,
+      "class_weight": 1.3482
+    },
+    "Sports": {
+      "label": 10,
+      "train": 2785,
+      "train_removed_low_margin": 0,
+      "val": 348,
+      "test": 348,
+      "class_weight": 1.5167
+    }
+  },
+  "files": [
+    "Train-Test_Data/train.csv",
+    "Train-Test_Data/val.csv",
+    "Train-Test_Data/test.csv",
+    "Train-Test_Data/label_map.json"
+  ]
+}

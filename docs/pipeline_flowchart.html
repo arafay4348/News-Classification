@@ -3,97 +3,109 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LimeoX News Pipeline - Detailed Flowchart</title>
+<title>LimeoX News Pipeline - Flowchart</title>
 <style>
 :root{--text:#1f1e1c;--sec:#5f5e5a;--muted:#888780;--card:#ffffff;--page:#f7f6f2;--soft:#f1efe8;--border:#d3d1c7;
 --acc-bg:#eeedfe;--acc:#3c3489;--ok-bg:#e1f5ee;--ok:#085041;--warn-bg:#faeeda;--warn:#633806;--warn-b:#ba7517}
 @media (prefers-color-scheme: dark){:root{--text:#ecebe6;--sec:#b4b2a9;--muted:#888780;--card:#262624;--page:#1c1c1a;--soft:#2c2c2a;--border:#444441;
 --acc-bg:#26215c;--acc:#cecbf6;--ok-bg:#04342c;--ok:#9fe1cb;--warn-bg:#412402;--warn:#fac775;--warn-b:#ba7517}}
 body{margin:0;background:var(--page);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-h1{font-size:22px;font-weight:500;text-align:center;margin:28px 0 4px}
+h1{font-size:22px;font-weight:500;text-align:center;margin:28px 16px 4px}
 .sub{text-align:center;color:var(--sec);font-size:14px;margin-bottom:16px}
 .fl{display:flex;flex-direction:column;align-items:center;padding:8px 16px 40px}
-.cd{width:100%;max-width:680px;border:1px solid var(--border);border-radius:12px;padding:12px 16px;background:var(--card);box-sizing:border-box}
+.cd{width:100%;max-width:700px;border:1px solid var(--border);border-radius:12px;padding:12px 16px;background:var(--card);box-sizing:border-box}
 .hd{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .nm{font-weight:500;font-size:15px}
 .bg{font-size:11px;padding:2px 8px;border-radius:999px}
 .dat{background:var(--soft);color:var(--sec)}.llm{background:var(--acc-bg);color:var(--acc)}.ml{background:var(--ok-bg);color:var(--ok)}
 .fd{font-family:Consolas,monospace;font-size:12px;color:var(--muted);margin-left:auto}
 .st{margin:8px 0 6px;padding-left:18px;font-size:13px;line-height:1.6;color:var(--sec)}
+.st b{color:var(--text);font-weight:500}
 .out{font-family:Consolas,monospace;font-size:12px;background:var(--soft);border:1px solid var(--border);border-radius:6px;padding:5px 8px}
+.num{font-size:12px;color:var(--ok);margin-top:6px}
 .ar{color:var(--muted);font-size:20px;padding:4px 0}
-.dc{width:100%;max-width:680px;border:1px dashed var(--warn-b);border-radius:12px;padding:10px 16px;background:var(--warn-bg);color:var(--warn);font-size:13px;box-sizing:border-box}
+.dc{width:100%;max-width:700px;border:1px dashed var(--warn-b);border-radius:12px;padding:10px 16px;background:var(--warn-bg);color:var(--warn);font-size:13px;line-height:1.55;box-sizing:border-box}
 .dc b{font-weight:500}
-.rl{width:100%;max-width:680px;display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;font-size:12px;color:var(--sec)}
+.rl{width:100%;max-width:700px;display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;font-size:12px;color:var(--sec)}
 .rl span{border:1px solid var(--border);border-radius:999px;padding:3px 10px}
 </style>
 </head>
 <body>
 <h1>End-to-End News Article Processing, Clustering &amp; Classification Pipeline</h1>
-<div class="sub">LimeoX Pre-Internship Project &middot; Detailed workflow</div>
+<div class="sub">LimeoX AI/ML Pre-Internship Project &middot; final workflow as built</div>
 <div class="fl">
-<div class="rl"><span>Har folder mein config.json</span><span>Har stage ki summary.json</span><span>API keys sirf .env mein</span><span>Fixed random seed</span></div>
-<div class="rl"><span class="bg dat">Data stage</span><span class="bg llm">LLM API stage</span><span class="bg ml">ML / model stage</span></div>
+<div class="rl"><span>config.json in every module</span><span>summary.json after every stage</span><span>API keys only in .env</span><span>Random seed 42</span><span>Resume after any stop</span></div>
+<div class="rl"><span class="bg dat">Data stage</span><span class="bg llm">LLM API stage</span><span class="bg ml">ML / model stage</span><span class="bg" style="border:1px dashed var(--warn-b);color:var(--warn)">Decision / iteration</span></div>
 
-<div class="cd"><div class="hd"><span class="nm">1. Data scraping (50k+)</span><span class="bg dat">Data</span><span class="fd">Scraping/</span></div>
-<ul class="st"><li>Links dhoondo: RSS feeds, aggregators, listing pages (feeds.py)</li><li>Static pehle (request_scraper.py), na chale to browser (selenium_scraper.py)</li><li>7 fields: title, source, origin URL, content, time, author, description</li><li>Retry, rate limit, robots.txt; pehle se scraped URL skip</li></ul>
-<div class="out">Scraper_Data/scrapped_data.csv + summary.json</div></div>
+<div class="cd"><div class="hd"><span class="nm">1. Data scraping</span><span class="bg dat">Data</span><span class="fd">Scraping/</span></div>
+<ul class="st"><li><b>Hybrid discovery:</b> RSS feeds (feedparser) + breadth-first crawling of section pages</li><li><b>Static first</b> (requests + trafilatura), <b>dynamic fallback</b> (headless Chrome via Selenium)</li><li>One worker per website, polite delay, robots.txt, retries, network-outage wait</li><li>Resume: already-saved URLs skipped, link queue saved to url_queue.csv</li></ul>
+<div class="out">Scraper_Data/scrapped_data.csv + summary.json</div>
+<div class="num">65,006 articles &middot; 24 sources &middot; 60,278 static / 4,728 dynamic</div></div>
 <div class="ar">&darr;</div>
 
 <div class="cd"><div class="hd"><span class="nm">2. Data cleaning</span><span class="bg dat">Data</span><span class="fd">Data_Clean/</span></div>
-<ul class="st"><li>Khaali, failed aur bohat chhote articles hatao</li><li>Duplicates hatao (URL, title, content)</li><li>HTML, scripts, menu text, encoding masle saaf karo</li><li>Dates ek format mein, URLs validate karo</li></ul>
-<div class="out">Clean_Data/clean_data.csv + summary.json</div></div>
+<ul class="st"><li>Remove non-article pages (video, live, profile, topic URLs) and junk titles</li><li>Fix broken characters (ftfy), strip HTML, remove repeated boilerplate lines</li><li>Remove non-English, too short / too long, duplicate titles and duplicate content</li><li>Standardise dates (YYYY-MM-DD), fill missing author / description</li></ul>
+<div class="out">Clean_Data/clean_data.csv + removed_records.csv + summary.json</div>
+<div class="num">65,006 &rarr; 58,079 articles (6,927 removed, each with a reason)</div></div>
 <div class="ar">&darr;</div>
 
-<div class="cd"><div class="hd"><span class="nm">3. Article summarization</span><span class="bg llm">LLM API</span><span class="fd">Preprocessing/summarizer.py</span></div>
-<ul class="st"><li>Prompt mein title + description + content</li><li>Lamba article: trim ya chunk karke bhejo</li><li>Summary: zyada se zyada 5 sentences, koi naya fact nahi</li><li>Retry, batching, rate limit; crash ho to wahin se resume</li></ul>
-<div class="out">Summaries + API stats (processed / failed)</div></div>
-<div class="ar">&darr;</div>
-
-<div class="cd"><div class="hd"><span class="nm">4. Save clean + summarized data</span><span class="bg dat">Data</span><span class="fd">CSV + JSON</span></div>
-<ul class="st"><li>Raw, clean aur summarized data alag alag rakho, overwrite nahi</li><li>Article id se har record linked rahe</li></ul>
-<div class="out">Processed_Data/ (summaries ke saath)</div></div>
+<div class="cd"><div class="hd"><span class="nm">3&ndash;4. LLM summarization</span><span class="bg llm">LLM API</span><span class="fd">Preprocessing/summarizer.py</span></div>
+<ul class="st"><li>Input: title + description + first 500 words</li><li>Open-source <b>Mistral Nemo</b> via OpenRouter, temperature 0.2</li><li>At most 5 sentences, facts from the article only</li><li>Rate limiter, retries, progress file for resume</li></ul>
+<div class="out">Processed_Data/summarized_data.csv + summary.json</div>
+<div class="num">58,079 / 58,079 summarised &middot; 0 failed &middot; median 68 words</div></div>
 <div class="ar">&darr;</div>
 
 <div class="cd"><div class="hd"><span class="nm">5. Feature engineering</span><span class="bg ml">ML</span><span class="fd">Preprocessing/features.py</span></div>
-<ul class="st"><li>Input: title + summary</li><li>TF-IDF aur sentence embeddings dono try karke compare</li><li>Dimension kam karo (SVD / UMAP)</li><li>Faisla aur wajah summary.json mein likho</li></ul>
-<div class="out">Processed_Data/processed_data.csv + summary.json</div></div>
+<ul class="st"><li>Text = title &times;2 + summary</li><li><b>Sentence embeddings</b> with all-MiniLM-L6-v2 (384 dimensions, normalised); TF-IDF not used</li><li>UMAP 2D only for charts</li></ul>
+<div class="out">Processed_Data/embeddings.npy + processed_data.csv</div>
+<div class="num">58,079 &times; 384 embedding matrix</div></div>
 <div class="ar">&darr;</div>
 
 <div class="cd"><div class="hd"><span class="nm">6. Clustering</span><span class="bg ml">ML</span><span class="fd">Clustering/cluster.py, eval_cluster.py</span></div>
-<ul class="st"><li>KMeans (alag alag k) aur DBSCAN (eps, min_samples) dono</li><li>Silhouette, Davies-Bouldin, cluster sizes, manual check</li><li>Noise: nearest cluster mein daalo, "other" nahi</li><li>Behtar approach chuno</li></ul>
-<div class="out">Cluster_Data/cluster_data.csv + summary.json</div></div>
+<ul class="st"><li>Directly on the <b>full 384D embeddings</b> (no dimension reduction)</li><li><b>KMeans</b> for k = 8&hellip;30 vs <b>HDBSCAN</b> (density-based)</li><li>Silhouette (cosine), Davies-Bouldin, Calinski-Harabasz, seed stability</li><li>Per-article confidence: centroid similarity and margin</li></ul>
+<div class="out">Cluster_Data/cluster_data.csv + cluster_info.json + summary.json</div>
+<div class="num">KMeans k = 15 &middot; stability ARI 0.78 &middot; HDBSCAN 51&ndash;69% noise (rejected)</div></div>
 <div class="ar">&darr;</div>
 
-<div class="cd"><div class="hd"><span class="nm">7. Cluster labeling</span><span class="bg llm">LLM API</span><span class="fd">Clustering/label_cluster.py</span></div>
-<ul class="st"><li>Har cluster se 10-20 sample articles (title + summary)</li><li>LLM se common topic ka chhota naam</li><li>Milte julte clusters merge, ghalat labels theek</li><li>Khud manually review karo</li></ul>
-<div class="out">cluster_data.csv mein label column + summary.json</div></div>
+<div class="dc"><b>Iteration:</b> a first version clustered UMAP-10D vectors with HDBSCAN (47 clusters). On the instructor's advice it was redone on the full embeddings, so no information is lost before clustering.</div>
 <div class="ar">&darr;</div>
 
-<div class="dc"><b>Check: clusters aur labels saaf hain?</b><br>Nahi to wapas Stage 5 / 6 par jao (features ya parameters badlo). Haan to aage barho.</div>
+<div class="cd"><div class="hd"><span class="nm">7. Cluster labelling</span><span class="bg llm">LLM API</span><span class="fd">Clustering/label_cluster.py</span></div>
+<ul class="st"><li>Open-source <b>Llama 3.3 70B</b> names each cluster from top words + 10 typical headlines</li><li>LLM groups clusters into 8&ndash;15 categories; no "Other" class; rules checked in code</li><li><b>Manual review:</b> 6 cluster names and 3 category groupings corrected</li></ul>
+<div class="out">cluster_labels.json, category_mapping.json, categories.json</div>
+<div class="num">15 clusters &rarr; 11 categories</div></div>
 <div class="ar">&darr;</div>
 
-<div class="cd"><div class="hd"><span class="nm">8. Split + balance</span><span class="bg ml">ML</span><span class="fd">Preprocessing/split.py</span></div>
-<ul class="st"><li>Stratified split: train / val / test (jaise 70/15/15)</li><li>Balancing sirf train par; test ko mat chhero</li><li>Har split ki class distribution likho</li></ul>
-<div class="out">Train-Test_Data/train.csv, val.csv, test.csv + summary.json</div></div>
+<div class="cd"><div class="hd"><span class="nm">7b. Per-article relabelling</span><span class="bg llm">LLM API</span><span class="fd">Clustering/relabel.py</span></div>
+<ul class="st"><li>Articles from country-based clusters (Pakistan, UAE) and between two clusters (margin &lt; 0.02)</li><li>Each article labelled on its own by Llama 3.3 70B, by topic not country</li><li>"Middle East" renamed to "World Affairs"</li></ul>
+<div class="out">cluster_data.csv: category, category_cluster, label_source</div>
+<div class="num">12,464 articles relabelled &middot; 7,930 labels changed</div></div>
 <div class="ar">&darr;</div>
 
-<div class="cd"><div class="hd"><span class="nm">9. Transformer training</span><span class="bg ml">ML</span><span class="fd">Model/train.py, model.py, dataset.py</span></div>
-<ul class="st"><li>Pretrained model (jaise DistilBERT / BERT) fine-tune</li><li>Input: title + summary; output: label + confidence</li><li>lr, batch, epochs, max_len, early stopping</li><li>Har epoch checkpoint; val F1 par best model</li></ul>
-<div class="out">Model_Result/checkpoint/ckpkt_00n.pt, best_model.pt, train.log</div></div>
+<div class="cd"><div class="hd"><span class="nm">8a. Train / validation / test split</span><span class="bg ml">ML</span><span class="fd">Preprocessing/split.py</span></div>
+<ul class="st"><li>Text = title + summary; stratified 80 / 10 / 10 split, seed 42</li><li>No article in two sets; class weights from the train set only</li></ul>
+<div class="out">Train-Test_Data/train.csv, val.csv, test.csv, label_map.json</div>
+<div class="num">46,463 / 5,808 / 5,808</div></div>
 <div class="ar">&darr;</div>
 
-<div class="cd"><div class="hd"><span class="nm">10. Evaluation</span><span class="bg ml">ML</span><span class="fd">Model/test.py, eval.py</span></div>
-<ul class="st"><li>Sirf test set par: accuracy, precision, recall, F1</li><li>Class-wise report aur confusion matrix</li><li>Ghalat predictions dekho, kamzor classes dhoondo</li><li>Kam confidence: "uncertain" flag</li></ul>
-<div class="out">Model_Result/test.log, test_report.txt</div></div>
+<div class="cd"><div class="hd"><span class="nm">8b. Transformer training</span><span class="bg ml">ML</span><span class="fd">Model/ (Google Colab, T4 GPU)</span></div>
+<ul class="st"><li><b>RoBERTa-base</b> fine-tuned end to end: encoder &rarr; mean pooling &rarr; dropout &rarr; linear (11)</li><li>AdamW 2e-5, warmup + linear decay, weighted cross-entropy, fp16</li><li>Best epoch by validation macro-F1, early stopping, checkpoints + resume</li></ul>
+<div class="out">Model_Result/best_model.pt, checkpoint/last.pt, history.json</div>
+<div class="num">Best epoch 6 &middot; validation macro-F1 0.885</div></div>
 <div class="ar">&darr;</div>
 
-<div class="dc"><b>Check: har class ka result acha hai?</b><br>Nahi to masla dhoondo aur wapas jao: data (1-2), summaries (3), features (5), clusters/labels (6-7), balance (8) ya training settings (9).</div>
+<div class="cd"><div class="hd"><span class="nm">9. Evaluation</span><span class="bg ml">ML</span><span class="fd">Model/test.py, eval.py</span></div>
+<ul class="st"><li>Test set only: accuracy, precision, recall, F1 per category</li><li>Confusion matrix, most common mistakes, clear vs unclear articles</li><li>Train-set score to measure overfitting; hand-written headline test</li></ul>
+<div class="out">Model_Result/summary.json, classification_report.txt, plots/</div>
+<div class="num">Test accuracy 88.8% &middot; macro-F1 0.887 &middot; train 99.6% &middot; 51 / 55 new headlines</div></div>
 <div class="ar">&darr;</div>
 
-<div class="cd"><div class="hd"><span class="nm">11. Final delivery</span><span class="bg dat">Submit</span><span class="fd">root_folder.zip</span></div>
-<ul class="st"><li>Poora folder ek ZIP mein, saare intermediate data ke saath</li><li>README: setup, API keys, har stage kaise chalayein</li><li>PDF report: methods, charts, results, limitations</li><li>Presentation (optional)</li></ul>
-<div class="out">ZIP + PDF report + README</div></div>
+<div class="dc"><b>Iteration:</b> Run 1 (cluster labels) reached 87.9% but sent Pakistan cricket news to "Politics" and missed 35% of Entertainment. Step 7b fixed the labels; Run 2 reached 88.8% and Entertainment recall rose from 65% to 85%.</div>
+<div class="ar">&darr;</div>
+
+<div class="cd"><div class="hd"><span class="nm">10. Delivery</span><span class="bg dat">Submit</span><span class="fd">README.md, docs/</span></div>
+<ul class="st"><li>README: setup, API keys, how to run every stage</li><li>Project report (PDF): methods, decisions, charts, results, limitations, future work</li><li>Sample CSVs (6&ndash;7 rows) in every data folder; full project as ZIP</li></ul>
+<div class="out">README.md &middot; docs/Project_Report.pdf &middot; ZIP</div></div>
 </div>
 </body>
 </html>

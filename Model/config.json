@@ -1,1 +1,41 @@
-{}
+{
+  "data": {
+    "train_csv": "Train-Test_Data/train.csv",
+    "val_csv": "Train-Test_Data/val.csv",
+    "test_csv": "Train-Test_Data/test.csv",
+    "label_map": "Train-Test_Data/label_map.json",
+    "text_column": "text",
+    "label_column": "label"
+  },
+  "model": {
+    "name": "roberta-base",
+    "max_length": 128,
+    "dropout": 0.1,
+    "pooling": "mean"
+  },
+  "training": {
+    "epochs": 6,
+    "batch_size": 32,
+    "eval_batch_size": 128,
+    "learning_rate": 2e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "max_grad_norm": 1.0,
+    "use_class_weights": true,
+    "early_stopping_patience": 2,
+    "fp16": true,
+    "device": "auto",
+    "log_every_steps": 100,
+    "save_every_steps": 0,
+    "num_threads": 0,
+    "seed": 42
+  },
+  "output": {
+    "result_dir": "Model_Result",
+    "checkpoint_dir": "Model_Result/checkpoint",
+    "last_checkpoint": "Model_Result/checkpoint/last.pt",
+    "best_model": "Model_Result/best_model.pt",
+    "summary_path": "Model_Result/summary.json",
+    "log_path": "Model_Result/training.log"
+  }
+}

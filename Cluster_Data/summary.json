@@ -645,5 +645,118 @@
       "Cluster_Data/categories.json",
       "Cluster_Data/plots/category_sizes.png"
     ]
+  },
+  "relabeling": {
+    "created_at": "2026-12-04T06:55:15+00:00",
+    "why": "Cluster-level labels were wrong for clusters grouped by country (Pakistan, UAE) and unsure for articles between two clusters. Those articles were labelled one by one by the LLM, by topic.",
+    "selected": {
+      "geo_clusters": {
+        "13": "Pakistan Politics",
+        "14": "UAE News"
+      },
+      "low_margin_below": 0.02
+    },
+    "model": "meta-llama/llama-3.3-70b-instruct",
+    "llm_usage": {
+      "calls": 13169,
+      "tokens_in": 5223136,
+      "tokens_out": 118792,
+      "model": "meta-llama/llama-3.3-70b-instruct"
+    },
+    "renamed": {
+      "Middle East": "World Affairs"
+    },
+    "articles_relabelled": 12464,
+    "labels_changed": 7930,
+    "pct_changed": 63.62,
+    "top_moves": [
+      {
+        "from": "Politics",
+        "to": "Economy",
+        "count": 511
+      },
+      {
+        "from": "Politics",
+        "to": "World Affairs",
+        "count": 500
+      },
+      {
+        "from": "Entertainment",
+        "to": "Gadgets & Deals",
+        "count": 459
+      },
+      {
+        "from": "World Affairs",
+        "to": "Economy",
+        "count": 426
+      },
+      {
+        "from": "World Affairs",
+        "to": "Business & Markets",
+        "count": 401
+      },
+      {
+        "from": "Entertainment",
+        "to": "Health",
+        "count": 368
+      },
+      {
+        "from": "World Affairs",
+        "to": "Entertainment",
+        "count": 301
+      },
+      {
+        "from": "World Affairs",
+        "to": "Crime & Violence",
+        "count": 274
+      },
+      {
+        "from": "Politics",
+        "to": "Crime & Violence",
+        "count": 262
+      },
+      {
+        "from": "Economy",
+        "to": "Politics",
+        "count": 198
+      },
+      {
+        "from": "Entertainment",
+        "to": "Science",
+        "count": 196
+      },
+      {
+        "from": "World Affairs",
+        "to": "Politics",
+        "count": 195
+      }
+    ],
+    "category_sizes_before": {
+      "Politics": 9528,
+      "Gadgets & Deals": 6761,
+      "Technology & AI": 6361,
+      "World Affairs": 5724,
+      "Entertainment": 5476,
+      "Economy": 5333,
+      "Health": 4258,
+      "Science": 4061,
+      "Business & Markets": 3982,
+      "Crime & Violence": 3495,
+      "Sports": 3100
+    },
+    "category_sizes_after": {
+      "Politics": 8291,
+      "Gadgets & Deals": 7162,
+      "Technology & AI": 6684,
+      "Economy": 5785,
+      "Health": 4864,
+      "Business & Markets": 4714,
+      "Entertainment": 4472,
+      "Science": 4425,
+      "World Affairs": 4285,
+      "Crime & Violence": 3916,
+      "Sports": 3481
+    },
+    "columns": "category = final label (used for training); category_cluster = Step 7 label; label_source = cluster | llm_article"
   }
 }

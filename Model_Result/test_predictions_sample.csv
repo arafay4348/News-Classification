@@ -1,0 +1,7 @@
+id,title,category,predicted,confidence,correct
+5f7ac7428cc2cfc0,Presidency denies discussion on new units with Naqvi,Politics,Politics,0.9999,True
+717650203cdf4755,Brain scans reveal that mindfulness meditation for pain is not a placebo,Health,Health,0.9999,True
+1ca11abfe1fa9c6e,Inflation seen near 8.5pc in March,Economy,Economy,0.9999,True
+2e7b851deecf8610,Toyota won't have CarPlay-equipped vehicles anytime soon,Gadgets & Deals,Gadgets & Deals,0.9998,True
+762c68d07c6f36a7,First north-west cloudband of 2026 to soak all states,Science,Economy,0.9941,False
+54c3d48f6280d04e,Bangladesh parliament speaker begins six-day official visit to Pakistan,World Affairs,Politics,0.9999,False

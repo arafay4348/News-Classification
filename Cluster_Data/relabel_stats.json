@@ -1,0 +1,6 @@
+{
+  "calls": 13169,
+  "tokens_in": 5223136,
+  "tokens_out": 118792,
+  "model": "meta-llama/llama-3.3-70b-instruct"
+}

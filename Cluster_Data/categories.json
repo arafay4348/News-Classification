@@ -2,192 +2,78 @@
   {
     "category_id": 0,
     "name": "Politics",
-    "description": "Government, elections, courts and political issues in the US, Pakistan and elsewhere.",
-    "size": 9528,
-    "pct": 16.41,
-    "clusters": [
-      "6: US Courts & Trump Administration",
-      "12: US Midterm Elections",
-      "13: Pakistan Politics"
-    ],
-    "sample_titles": [
-      "Trump appeals court nominee Emil Bove denies whistleblower's claim that he told lawyers to ignore court orders",
-      "IHC judges want changes to seniority list undone",
-      "Muttahida seeks forensic audit of SPSC exam results",
-      "Whistleblower says top DOJ official considered telling judges ‘f*** you’",
-      "Former astronaut Mark Kelly projected to win Arizona Senate race, flipping Republican seat"
-    ]
+    "description": "governments, elections, parliaments, courts and political parties, in any country",
+    "size": 8291,
+    "pct": 14.28
   },
   {
     "category_id": 1,
     "name": "Gadgets & Deals",
-    "description": "Consumer devices, product reviews, prices and shopping deals.",
-    "size": 6761,
-    "pct": 11.64,
-    "clusters": [
-      "0: Gadget Reviews & Deals"
-    ],
-    "sample_titles": [
-      "The OnePlus 7T offers a high-speed HDR display for $599",
-      "Samsung Galaxy Watch Active hands-on: Ready for the gym",
-      "Bang & Olufsen Beoplay E8 true wireless earbuds review",
-      "Bose debuts QuietComfort Ultra Headphones and Earbuds with spatial audio",
-      "MacBook Air M5 review: Same but faster"
-    ]
+    "description": "consumer devices, product reviews, prices and shopping deals",
+    "size": 7162,
+    "pct": 12.33
   },
   {
     "category_id": 2,
     "name": "Technology & AI",
-    "description": "Artificial intelligence, social media, online platforms and data.",
-    "size": 6361,
-    "pct": 10.95,
-    "clusters": [
-      "9: Social Media Regulation",
-      "11: AI Safety Concerns"
-    ],
-    "sample_titles": [
-      "CEO da Anthropic nega querer que seres humanos \"abdiquem\" do livre arbítrio em favor da IA",
-      "AOC and Bernie Sanders introduce bill to ban Flock cameras",
-      "VW will start testing self-driving cars in the US this month",
-      "FTC sues Hims & Hers, alleging it shared people's health data with Meta and Snap",
-      "EU leaders seek to tackle challenges at first ever AI summit"
-    ]
+    "description": "artificial intelligence, tech companies' products and platforms, social media, data, cyber security",
+    "size": 6684,
+    "pct": 11.51
   },
   {
     "category_id": 3,
-    "name": "Middle East",
-    "description": "The US-Iran war and news from the UAE and the Gulf region.",
-    "size": 5724,
-    "pct": 9.86,
-    "clusters": [
-      "8: US-Iran Conflict",
-      "14: UAE News"
-    ],
-    "sample_titles": [
-      "Flying out of the UAE this weekend? Check these flight cancellations, delays and airline updates before heading to the airport",
-      "1,600-drone show, up to 75% off on shopping: How Dubai is celebrating Eid Al Etihad 2026",
-      "What does each side in the Iran war say it would accept for a deal?",
-      "Abu Dhabi unveils new guides to boost luxury yachting and coastal tourism",
-      "‘Not a Chance Hormuz Opens’: How Wall Street’s new NACHO trade bets on a prolonged oil shock"
-    ]
+    "name": "Economy",
+    "description": "cost of living, prices, inflation, energy bills, jobs, budgets, the wider economy",
+    "size": 5785,
+    "pct": 9.96
   },
   {
     "category_id": 4,
-    "name": "Entertainment",
-    "description": "Film, TV, music, games and celebrity news.",
-    "size": 5476,
-    "pct": 9.43,
-    "clusters": [
-      "1: Entertainment News"
-    ],
-    "sample_titles": [
-      "Catherine Zeta-Jones' daughter says parents warned her about 'nepo baby' label",
-      "Bristol father and son duo win Waterstones children's book prize",
-      "Glastonbury 2024: How to watch the BBC’s live coverage",
-      "Dame Jilly Cooper’s cause of death revealed during inquest",
-      "Prince William is ‘welcoming danger’: ‘What if something goes wrong!’"
-    ]
+    "name": "Health",
+    "description": "medicine, diseases, health research, hospitals and wellbeing",
+    "size": 4864,
+    "pct": 8.37
   },
   {
     "category_id": 5,
-    "name": "Economy",
-    "description": "Cost of living, energy prices, government spending and the wider economy.",
-    "size": 5333,
-    "pct": 9.18,
-    "clusters": [
-      "2: Cost of Living & Energy Prices"
-    ],
-    "sample_titles": [
-      "Former coalmine site at centre of $12 billion plan to build trains",
-      "Rare call for more electricity supplies as wind power drops across Europe",
-      "UK house prices flat in July, says Lloyds, as buyers struggle with affordability",
-      "The three spectres hanging over Rachel Reeves’ make-or-break budget",
-      "'I only use the washing machine on a Sunday' - how we're keeping our energy bills down"
-    ]
+    "name": "Business & Markets",
+    "description": "companies, CEOs, deals, stock markets, investment and trade",
+    "size": 4714,
+    "pct": 8.12
   },
   {
     "category_id": 6,
-    "name": "Health",
-    "description": "Medical research, diseases, treatments and wellbeing.",
-    "size": 4258,
-    "pct": 7.33,
-    "clusters": [
-      "3: Medical Research"
-    ],
-    "sample_titles": [
-      "Hundreds of children in England prescribed weight-loss jabs, figures show",
-      "‘Spermmaxxing’ promises better fertility, but the evidence is thin",
-      "Your gut takes a âdouble hitâ from stress and late-night eating",
-      "Common medications may change your gut for years",
-      "FDA authorizes second COVID-19 vaccine booster for vulnerable groups"
-    ]
+    "name": "Entertainment",
+    "description": "film, TV, music, video games, celebrities, books, arts and culture",
+    "size": 4472,
+    "pct": 7.7
   },
   {
     "category_id": 7,
     "name": "Science",
-    "description": "Scientific discoveries in space, earth science, physics and biology.",
-    "size": 4061,
-    "pct": 6.99,
-    "clusters": [
-      "4: Science Discoveries"
-    ],
-    "sample_titles": [
-      "DNA on the Shroud of Turin reveals centuries of hidden secrets",
-      "Schrödingerâs clock: Time could tick faster and slower at the same time",
-      "The AMOC stayed strong even as a major ocean âlifelineâ nearly shut down",
-      "Physicists create a bizarre new quantum state called a fractional fermi sea",
-      "Astronomers Have Discovered Earth’s Latest Quasi-Lunar Moon"
-    ]
+    "description": "scientific discoveries in space, physics, earth science, biology and nature",
+    "size": 4425,
+    "pct": 7.62
   },
   {
     "category_id": 8,
-    "name": "Business & Markets",
-    "description": "Companies, CEOs, stock markets and investment.",
-    "size": 3982,
-    "pct": 6.86,
-    "clusters": [
-      "5: Big Tech Business & Markets"
-    ],
-    "sample_titles": [
-      "CNBC Daily Open: AI spending fears haunt markets before Halloween",
-      "Could Huang, Nvidia and company's board be held liable over affair scandal?",
-      "Intel surges 22% after $5 billion Nvidia investment, posts best day in nearly 38 years",
-      "Home Depot names Richard McPhail as new CEO, beats earnings expectations",
-      "The key S&P 500 level Wall Street is watching"
-    ]
+    "name": "World Affairs",
+    "description": "wars, military action, diplomacy and relations between countries",
+    "size": 4285,
+    "pct": 7.38
   },
   {
     "category_id": 9,
     "name": "Crime & Violence",
-    "description": "Attacks, killings, accidents and police incidents.",
-    "size": 3495,
-    "pct": 6.02,
-    "clusters": [
-      "7: Attacks, Crime & Incidents"
-    ],
-    "sample_titles": [
-      "Delta CEO: 'Safety is going to make the call' on launching Saudi Arabia flight",
-      "Two injured after UPS and Copa Airlines planes collide on Miami airport taxiway",
-      "74 terrorists killed in targeted actions: ISPR",
-      "Little hope left for missing passengers of MV Matui ferry disaster - ABC Pacific",
-      "South Africa declares gender violence a national disaster after protests"
-    ]
+    "description": "crimes, police cases, attacks, accidents and deaths",
+    "size": 3916,
+    "pct": 6.74
   },
   {
     "category_id": 10,
     "name": "Sports",
-    "description": "Matches, tournaments, teams and athletes.",
-    "size": 3100,
-    "pct": 5.34,
-    "clusters": [
-      "10: International Sports"
-    ],
-    "sample_titles": [
-      "F1: Russell eyes strong finish ahead of Las Vegas GP",
-      "The Lewis Moody message that inspired England to record win over New Zealand",
-      "England squad announcement: Jordan Henderson 'embodies everything' Thomas Tuchel wants to build",
-      "Sampdoria: From Scudetto to brink of Serie C - where did it go wrong?",
-      "Fisher vs Pirotton: Johnny Fisher wins by majority decision in first fight for Zuffa Boxing"
-    ]
+    "description": "matches, tournaments, teams, players and athletes in any sport",
+    "size": 3481,
+    "pct": 5.99
   }
 ]
